@@ -26,6 +26,7 @@ import {
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
 const EfectoMultBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.EfectoMultBars })))
+const CosteHabBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.CosteHabBars })))
 const FunnelChart = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.FunnelChart })))
 const ScenarioComparator = lazy(() => import('../components/ScenarioComparator'))
 
@@ -380,7 +381,9 @@ export function Inversion() {
 
       {/* Benchmark coste/habitante (incorporado a §10 Inversión) */}
       <h3 className="mb-2 mt-12 text-xl font-bold">{BENCH_COSTE.t}</h3>
-      <p className="mb-4 max-w-2xl text-slate-600">{BENCH_COSTE.intro}</p>
+      <p className="mb-4 max-w-2xl text-slate-600">{BENCH_COSTE.habIntro}</p>
+      <div className="card p-6"><Chart h={210}><CosteHabBars data={BENCH_COSTE.habBars} /></Chart></div>
+      <p className="mb-3 mt-6 max-w-2xl text-slate-600">{BENCH_COSTE.intro}</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {BENCH_COSTE.barras.map((b, i) => (
           <Reveal key={b.caso} delay={i * 60} className={`card p-5 ${b.highlight ? 'bg-brand-900 text-white ring-2 ring-amber-300' : ''}`}>

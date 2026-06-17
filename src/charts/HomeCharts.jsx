@@ -171,6 +171,30 @@ function MultTick({ x, y, payload }) {
   )
 }
 
+// Benchmark coste/habitante: barras HORIZONTALES en €/hab (mismo gráfico que producción).
+// Eje 0–13 €, rejilla vertical, BTI resaltado (ámbar) como el modelo más barato.
+const eur = (v) => `${String(v).replace('.', ',')} €`
+export function CosteHabBars({ data, max = 13, ticks = [0, 4, 8, 13] }) {
+  const { ref, animate } = useAnim()
+  return (
+    <div ref={ref} className="chart-box" role="img"
+      aria-label={`Coste anual por habitante: ${data.map((d) => `${d.name}, ${eur(d.valor)}`).join('; ')}.`}>
+      <ResponsiveContainer width="100%" height={210}>
+        <BarChart layout="vertical" data={data} margin={{ left: 8, right: 44, top: 6, bottom: 4 }} barCategoryGap="30%">
+          <CartesianGrid horizontal={false} stroke="#E2E8F0" />
+          <XAxis type="number" domain={[0, max]} ticks={ticks} tick={axisStyle} tickFormatter={eur} />
+          <YAxis type="category" dataKey="name" width={150} tickLine={false} axisLine={false} tick={<MultTick />} />
+          <Tooltip content={<ChartTip unit=" €/hab" />} cursor={{ fill: 'rgba(13,77,140,0.05)' }} />
+          <Bar dataKey="valor" radius={[0, 5, 5, 0]} isAnimationActive={animate}>
+            {data.map((d) => <Cell key={d.name} fill={d.color} />)}
+            <LabelList dataKey="valor" position="right" formatter={eur} style={{ fontSize: 12, fill: '#334155', fontWeight: 700 }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  )
+}
+
 export function EfectoMultBars({ data, max = 2400, ticks = [0, 600, 1200, 1800, 2400] }) {
   const { ref, animate } = useAnim()
   return (

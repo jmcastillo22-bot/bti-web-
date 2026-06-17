@@ -575,6 +575,12 @@ export const BENCH_COSTE = {
     { caso: 'BTI Boadilla', coste: '140.000 €/año', detalle: 'Incubadora especializada · fee fijo', highlight: true },
   ],
   nota: 'El benchmark valora el coste de operar el programa (gestión, mentores, método, medición), no el espacio físico. Boadilla ya dispone del espacio (CEM); BTI aporta el programa que lo activa, sin duplicar la inversión en infraestructura.',
+  habIntro: 'En un municipio de ~68.000 habitantes, el coste anual por habitante de cada modelo:',
+  habBars: [
+    { name: 'Vivero municipal propio (máx.)', valor: 11.8, color: '#0A3D70' },
+    { name: 'Vivero municipal propio (mín.)', valor: 4.4, color: '#80A3E5' },
+    { name: 'Programa BTI', valor: 2, color: '#FBBF24' },
+  ],
   contexto: [
     { municipio: 'Pozuelo de Alarcón', poblacion: '~89.000', renta: '30.524 €' },
     { municipio: 'Boadilla del Monte', poblacion: '~68.000', renta: '26.668 €', highlight: true },
