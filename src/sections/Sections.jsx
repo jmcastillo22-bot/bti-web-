@@ -14,7 +14,7 @@ import {
   PLAN, PLAN_ALERTAS, PRENSA, PRENSA_SUB, GOBERNANZA, GOBERNANZA_ORG, DIRECTOR,
   KPIS, KPIS_POLITICOS, KPIS_VALIDACION, KPIS_NOTA, APALANCAMIENTO, RIESGOS, RIESGOS_SUB,
   FAQ, CIERRE, CALCOM, PDF_PATH,
-  TESIS, COSTE, QUE_ES, PROCESO, FINANCIACION, EFECTO_MULT,
+  TESIS, COSTE, QUE_ES, PROCESO, FINANCIACION, EFECTO_MULT, ESCENARIOS,
 } from '../data/content'
 import { PARTIDA_COLOR } from '../lib/dataColors'
 import {
@@ -27,6 +27,7 @@ import {
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
 const EfectoMultBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.EfectoMultBars })))
 const FunnelChart = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.FunnelChart })))
+const ScenarioComparator = lazy(() => import('../components/ScenarioComparator'))
 
 const ChartSkel = ({ h = 280 }) => (
   <div className="flex items-center justify-center rounded-xl bg-slate-100 text-sm text-slate-600" style={{ height: h }}>Cargando gráfica…</div>
@@ -484,6 +485,10 @@ export function Inversion() {
           <p className="mt-2 text-sm text-amber-900">{INVERSION.cautela}</p>
         </div>
       </div>
+
+      <Suspense fallback={<ChartSkel h={320} />}>
+        <ScenarioComparator data={ESCENARIOS} />
+      </Suspense>
     </Section>
   )
 }
