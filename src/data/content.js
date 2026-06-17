@@ -113,7 +113,7 @@ export const COSTE = {
     {
       key: 'posicion',
       t: 'Sin posicionamiento propio',
-      refs: ['Las Rozas Innova', 'CIEM Zaragoza'],
+      refs: ['Las Rozas Innova', 'CIEM Zaragoza', 'Barcelona Activa', 'Promálaga (Málaga)', 'València Activa', 'Bilbao Ekintza'],
       d: 'Otros municipios ya vinculan su marca a la innovación. Boadilla aún no capitaliza sus activos diferenciales en un hub reconocible.',
       assets: ['Renta', 'Talento', 'Tejido empresarial', 'Ciudad Grupo Santander', 'Clúster cuántico'],
       foot: 'El Benchmark de la propuesta detalla estas diferencias de enfoque e inversión.',

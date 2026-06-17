@@ -688,67 +688,67 @@ export function Faq() {
 /* (recuperado) EL COSTE DE NO ACTUAR */
 export function CosteNoActuar() {
   const [fuga, posicion] = COSTE.cards
-  const card = 'group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset] transition-colors duration-200 hover:border-brand-400/40 sm:p-8 print-block'
-  const badge = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-600/25 text-brand-300 ring-1 ring-brand-400/30'
-  const label = 'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-300'
+  const card = 'group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(13,77,140,0.22)] transition-shadow duration-200 hover:shadow-[0_12px_32px_-12px_rgba(13,77,140,0.30)] sm:p-8 print-block'
+  const badge = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-200'
+  const label = 'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600'
   return (
-    <Section id="coste" dark className="relative overflow-hidden">
-      {/* profundidad: glow ambiente estático (reduced-motion safe) + watermark editorial */}
+    <Section id="coste" className="relative overflow-hidden">
+      {/* tono claro tintado: la sección resalta entre las oscuras del dosier */}
       <div aria-hidden className="pointer-events-none absolute inset-0 no-print"
-        style={{ background: 'radial-gradient(60% 55% at 10% -10%, rgba(75,117,196,0.20), transparent 60%), radial-gradient(45% 50% at 105% 110%, rgba(13,77,140,0.22), transparent 60%)' }} />
-      <div aria-hidden className="pointer-events-none absolute -top-10 right-0 select-none font-display text-[9rem] font-extrabold leading-none text-white/[0.035] sm:text-[15rem] no-print">01</div>
+        style={{ background: 'radial-gradient(55% 50% at 8% -10%, rgba(75,117,196,0.13), transparent 60%), radial-gradient(45% 55% at 105% 110%, rgba(13,77,140,0.10), transparent 60%)' }} />
+      <div aria-hidden className="pointer-events-none absolute -top-10 right-0 select-none font-display text-[9rem] font-extrabold leading-none text-brand-900/[0.05] sm:text-[15rem] no-print">01</div>
 
       <div className="relative">
-        <Heading num="01" icon={TrendingDown} eyebrow="El reto" title="El coste de no actuar" dark sub={COSTE.sub} />
+        <Heading num="01" icon={TrendingDown} eyebrow="El reto" title="El coste de no actuar" sub={COSTE.sub} />
 
         <div className="grid gap-5 lg:grid-cols-12 lg:items-stretch">
           {/* Punto 1 · Fuga de talento → cifra-héroe */}
           <Reveal className={`${card} lg:col-span-5`}>
             <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full no-print"
-              style={{ background: 'radial-gradient(circle, rgba(75,117,196,0.30), transparent 70%)' }} />
+              style={{ background: 'radial-gradient(circle, rgba(75,117,196,0.16), transparent 70%)' }} />
             <div className="relative flex items-center gap-3">
               <span className={badge}><TrendingDown size={24} strokeWidth={2} aria-hidden /></span>
-              <h3 className="font-display text-xl font-bold text-white">{fuga.t}</h3>
+              <h3 className="font-display text-xl font-bold text-slate-900">{fuga.t}</h3>
             </div>
             <div className="relative mt-8">
               <Counter value={10} prefix="~" suffix=" %" aria-label="aproximadamente 10 por ciento"
-                className="block bg-gradient-to-br from-white via-white to-brand-400 bg-clip-text font-display text-7xl font-extrabold leading-[0.9] tracking-tight text-transparent sm:text-8xl" />
-              <p className="mt-4 max-w-xs text-sm leading-snug text-brand-200">
-                {fuga.statLabel} <span className="whitespace-nowrap text-brand-300">({fuga.statSrc})</span>
+                className="block bg-gradient-to-br from-brand-700 via-brand-600 to-brand-400 bg-clip-text font-display text-7xl font-extrabold leading-[0.9] tracking-tight text-transparent sm:text-8xl" />
+              <p className="mt-4 max-w-xs text-sm leading-snug text-slate-600">
+                {fuga.statLabel} <span className="whitespace-nowrap text-brand-600">({fuga.statSrc})</span>
               </p>
             </div>
-            <p className="relative mt-6 text-[15px] leading-relaxed text-brand-100">{fuga.d}</p>
-            <p className="relative mt-auto border-t border-white/10 pt-4 text-[13px] text-brand-200/90">{fuga.foot}</p>
+            <p className="relative mt-6 text-[15px] leading-relaxed text-slate-700">{fuga.d}</p>
+            <p className="relative mt-auto border-t border-slate-200 pt-4 text-[13px] text-slate-500">{fuga.foot}</p>
           </Reveal>
 
           {/* Punto 2 · Sin posicionamiento → narrativa de contraste */}
           <Reveal delay={100} className={`${card} lg:col-span-7`}>
             <div className="relative flex items-center gap-3">
               <span className={badge}><Building2 size={24} strokeWidth={2} aria-hidden /></span>
-              <h3 className="font-display text-xl font-bold text-white">{posicion.t}</h3>
+              <h3 className="font-display text-xl font-bold text-slate-900">{posicion.t}</h3>
             </div>
             <div className="relative mt-7 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
                 <div className={label}><ArrowUpRight size={14} strokeWidth={2.5} aria-hidden /> Ya lo hacen</div>
                 <ul className="mt-3 space-y-2.5">
                   {posicion.refs.map((r) => (
-                    <li key={r} className="flex items-center gap-2.5 text-[15px] font-semibold text-white">
-                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />{r}
+                    <li key={r} className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-800">
+                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />{r}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <div className={label}>Boadilla tiene, no capitaliza</div>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
+                <div className={label}>Boadilla lo tiene pero no capitaliza</div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {posicion.assets.map((a) => (
-                    <span key={a} className="rounded-full bg-brand-600/20 px-3 py-1 text-[13px] text-brand-100 ring-1 ring-brand-400/25">{a}</span>
+                    <span key={a} className="rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-brand-700 ring-1 ring-brand-200">{a}</span>
                   ))}
                 </div>
               </div>
             </div>
-            <p className="relative mt-6 text-[15px] leading-relaxed text-brand-100">{posicion.d}</p>
-            <p className="relative mt-auto border-t border-white/10 pt-4 text-[13px] text-brand-200/90">{posicion.foot}</p>
+            <p className="relative mt-6 text-[15px] leading-relaxed text-slate-700">{posicion.d}</p>
+            <p className="relative mt-auto border-t border-slate-200 pt-4 text-[13px] text-slate-500">{posicion.foot}</p>
           </Reveal>
         </div>
       </div>
