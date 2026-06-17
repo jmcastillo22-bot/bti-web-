@@ -658,7 +658,7 @@ export const ESCENARIOS = {
   intro: 'Alternativa al fee fijo. La propuesta base es el contrato de servicios con fee fijo de 140.000 €/año; estos tramos se muestran para comparar el desglose por partidas y lo que obtiene el Ayuntamiento si decidiera dimensionar el programa a otro nivel.',
   items: [
     { label: '80 k€', valorNum: 80000, tag: 'Mínimo viable', partidas: { 'Dirección': 24000, 'Captación': 10000, 'Mentores': 16000, 'Plataforma': 14000, 'Eventos': 10000, 'Medición': 6000 }, valor: 'Piloto reducido: 1 cohorte, 4 startups, dashboard básico.' },
-    { label: '120 k€', valorNum: 120000, tag: 'Recomendado', partidas: { 'Dirección': 35000, 'Captación': 15000, 'Mentores': 25000, 'Plataforma': 20000, 'Eventos': 15000, 'Medición': 10000 }, valor: '2 cohortes, hasta 12 startups, dashboard municipal completo y reporting trimestral.' },
+    { label: '140 k€', valorNum: 140000, tag: 'Recomendado', partidas: { 'Dirección': 42000, 'Captación': 18000, 'Mentores': 30000, 'Plataforma': 22000, 'Eventos': 16000, 'Medición': 12000 }, valor: '2 cohortes, hasta 12 startups, dashboard municipal completo y reporting trimestral. Alineado al fee fijo vigente de 140.000 €.' },
     { label: '180 k€', valorNum: 180000, tag: 'Ampliado', partidas: { 'Dirección': 50000, 'Captación': 24000, 'Mentores': 38000, 'Plataforma': 28000, 'Eventos': 24000, 'Medición': 16000 }, valor: 'Innovación abierta, convenios universitarios y más mentores senior.' },
     { label: '250 k€', valorNum: 250000, tag: 'Referencia', partidas: { 'Dirección': 70000, 'Captación': 34000, 'Mentores': 52000, 'Plataforma': 40000, 'Eventos': 32000, 'Medición': 22000 }, valor: 'Hub de referencia: fondo de coinversión y oficina de fondos europeos.' },
   ],
