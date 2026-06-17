@@ -21,7 +21,7 @@ import {
   TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
   Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
   Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom, ArrowDown,
-  Rocket, Briefcase, Handshake, BadgeEuro, MapPin,
+  Rocket, Briefcase, Handshake, BadgeEuro, MapPin, Sparkles,
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
@@ -830,6 +830,8 @@ export function Tesis() {
 }
 
 /* (recuperado) QUÉ ES BTI (+ verticales + proceso) */
+const TESIS_ICONS = { Sparkles, TrendingDown, Handshake, Gauge }
+
 export function QueEsBti() {
   return (
     <Section id="que-es" alt>
@@ -837,6 +839,24 @@ export function QueEsBti() {
       <Reveal className="mb-8 max-w-3xl rounded-2xl border-l-4 border-brand-600 bg-brand-50/60 px-5 py-4 sm:px-6 sm:py-5">
         <p className="font-display text-lg font-semibold leading-snug text-slate-800 sm:text-xl">{QUE_ES.lead}</p>
       </Reveal>
+
+      {/* Tesis resumida y visual (incorporada de la §02) */}
+      <div className="mb-10">
+        <h3 className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">La tesis, en breve</h3>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {TESIS.resumen.map((m, i) => {
+            const Ic = TESIS_ICONS[m.icon] || Target
+            return (
+              <Reveal key={m.t} delay={i * 60} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-[0_10px_28px_-16px_rgba(13,77,140,0.3)]">
+                <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={18} strokeWidth={2} /></span>
+                <h4 className="mt-3 font-display text-sm font-bold text-slate-900">{m.t}</h4>
+                <p className="mt-1 text-[13px] leading-snug text-slate-600">{m.d}</p>
+              </Reveal>
+            )
+          })}
+        </div>
+      </div>
+
       <div className="grid gap-8 lg:grid-cols-[1.45fr_1fr]">
         <div>
           <h3 className="mb-4 text-xl font-bold">Qué conecta BTI</h3>

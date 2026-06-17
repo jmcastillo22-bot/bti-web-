@@ -49,6 +49,12 @@ export const HERO = {
 export const TESIS = {
   claim: 'Boadilla ya dispone de los activos. Falta la infraestructura que los convierta de forma sistemática en empresas, empleo e inversión.',
   body: 'Renta líder en España, alta concentración de talento, un tejido empresarial dinámico y el primer Clúster de Computación Cuántica de la Comunidad de Madrid sitúan a Boadilla en una posición excepcional. BTI es la infraestructura de captura, activación y escalado que transforma esos activos en valor económico medible para el municipio.',
+  resumen: [
+    { icon: 'Sparkles', t: 'Condiciones excepcionales', d: 'Renta top-3 de España, talento cualificado, 6.400+ empresas y la Ciudad Grupo Santander.' },
+    { icon: 'TrendingDown', t: 'Brecha de conversión', d: 'Hoy el talento y el conocimiento se transforman en valor fuera del municipio.' },
+    { icon: 'Handshake', t: 'Modelo de servicios', d: 'Contrato con operador especializado, sin equity: retorno medible para Boadilla.' },
+    { icon: 'Gauge', t: 'Rendición de cuentas', d: 'Fee predecible y KPIs con reporte trimestral al Ayuntamiento.' },
+  ],
   mensajes: [
     { t: 'Condiciones excepcionales', d: 'Renta per cápita en el top 3 de España, más del 60 % de población con estudios superiores, más de 6.400 empresas y la Ciudad Grupo Santander como ancla corporativa.' },
     { t: 'Falta de conversión', d: 'Hoy el tránsito de talento y conocimiento hacia nuevas empresas ocurre de forma dispersa o directamente fuera del municipio: ese es el coste real de no disponer de una infraestructura propia.' },
