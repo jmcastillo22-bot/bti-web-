@@ -43,8 +43,8 @@ export default function Home() {
             <Financiacion />
             <Inversion />
             <Plan />
-            <Riesgos />
             <Prensa />
+            <Riesgos />
             <Faq />
             <Cierre />
           </>

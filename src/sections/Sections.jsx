@@ -453,7 +453,7 @@ export function Plan() {
 export function Prensa() {
   return (
     <Section id="prensa" alt>
-      <Heading num="13" icon={Newspaper} eyebrow="Rédito político" title="Qué dirá la prensa" sub={PRENSA_SUB} />
+      <Heading num="12" icon={Newspaper} eyebrow="Rédito político" title="Qué dirá la prensa" sub={PRENSA_SUB} />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {PRENSA.map((p, i) => (
           <Reveal key={p.titular} delay={i * 70} className="card flex h-full flex-col border-t-4 border-brand-600 p-6">
@@ -597,16 +597,16 @@ export function CuadroKpis() {
 /* 11 · GESTIÓN DE RIESGOS */
 export function Riesgos() {
   const print = useIsPrint()
-  const [open, setOpen] = useState(0)
+  const [open, setOpen] = useState(-1)
   return (
     <Section id="riesgos">
-      <Heading num="12" icon={ShieldAlert} eyebrow="Gestión de riesgos" title="Riesgos acotados a hitos verificables" sub={RIESGOS_SUB} />
+      <Heading num="13" icon={ShieldAlert} eyebrow="Gestión de riesgos" title="Riesgos acotados a hitos verificables" sub={RIESGOS_SUB} />
       <div className="mx-auto max-w-3xl space-y-3">
         {RIESGOS.map((it, i) => {
-          const isOpen = true
+          const isOpen = print || open === i
           return (
             <div key={it.r} className="card overflow-hidden print-block">
-              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center gap-3 px-5 py-4 text-left">
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center gap-3 px-5 py-4 text-left">
                 <ImpactPill level={it.nivel} />
                 <span className="flex-1 font-display font-semibold text-brand-800">{it.r}</span>
                 <span className="no-print text-2xl leading-none text-brand-500" aria-hidden>{isOpen ? '–' : '+'}</span>
@@ -634,7 +634,7 @@ export function Faq() {
           className="w-full max-w-md rounded-full border border-slate-200 bg-white px-5 py-3 text-sm shadow-card outline-none focus:border-brand-400" />
       </div>
       {items.length
-        ? <Accordion openAll defaultOpen={0} items={items.map((f) => ({ title: f.q, content: <p>{f.a}</p> }))} />
+        ? <Accordion items={items.map((f) => ({ title: f.q, content: <p>{f.a}</p> }))} />
         : <p className="text-slate-500">No hay preguntas que coincidan con «{q}».</p>}
     </Section>
   )

@@ -75,8 +75,8 @@ export default function Dosier() {
         <Financiacion />
         <Inversion />
         <Plan />
-        <Riesgos />
         <Prensa />
+        <Riesgos />
         <Faq />
         <Cierre />
       </div>
