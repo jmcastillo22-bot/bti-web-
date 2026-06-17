@@ -19,15 +19,16 @@ export const STATUS = {
   hito: 'Presentación a Alcaldía e Intervención',
 }
 
-// Menú (diseño Incubator).
+// Menú · refleja el arco de la propuesta (todos los ids existen como sección).
 export const NAV = [
-  { id: 'impacto', label: 'Impacto' },
-  { id: 'ecosistema', label: 'Ecosistema' },
-  { id: 'evidencia', label: 'Evidencia' },
+  { id: 'coste', label: 'Reto' },
+  { id: 'que-es', label: 'Modelo' },
   { id: 'programa', label: 'Programa' },
+  { id: 'evidencia', label: 'Evidencia' },
+  { id: 'impacto', label: 'Impacto' },
+  { id: 'gobernanza', label: 'Gobernanza' },
   { id: 'inversion', label: 'Inversión' },
   { id: 'plan', label: 'Plan' },
-  { id: 'gobernanza', label: 'Gobernanza' },
   { id: 'faq', label: 'FAQ' },
 ]
 

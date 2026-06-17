@@ -65,18 +65,18 @@ export default function Dosier() {
       <CoverPrint />
       <div className="dossier-content">
         <CosteNoActuar />
-        <ImpactoEsperado />
         <QueEsBti />
-        <Evidencia />
         <Programa />
-        <Financiacion />
+        <Evidencia />
+        <ImpactoEsperado />
         <Retorno />
+        <CuadroKpis />
+        <Gobernanza />
+        <Financiacion />
         <Inversion />
         <Plan />
-        <Prensa />
-        <Gobernanza />
-        <CuadroKpis />
         <Riesgos />
+        <Prensa />
         <Faq />
         <Cierre />
       </div>

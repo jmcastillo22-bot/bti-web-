@@ -54,7 +54,7 @@ export function ImpactoEsperado() {
   const yrLabel = { a1: 'Año 1', a2: 'Año 2', a3: 'Año 3' }[yr]
   return (
     <Section id="impacto" alt>
-      <Heading num="02" icon={TrendingUp} eyebrow="Impacto esperado" title={D.t} sub={D.sub} />
+      <Heading num="05" icon={TrendingUp} eyebrow="Impacto esperado" title={D.t} sub={D.sub} />
       <p className="-mt-2 text-[13px] italic text-slate-500">{D.destacadosNota}</p>
 
       {/* selector de años */}
@@ -111,7 +111,7 @@ export function Retorno() {
   const max = E.axisMax || Math.max(...E.bars.map((x) => x.valor))
   return (
     <Section id="retorno">
-      <Heading num="07" icon={Coins} eyebrow="Retorno para el Ayuntamiento" title={RETORNO.claim} sub={RETORNO.intro} />
+      <Heading num="06" icon={Coins} eyebrow="Retorno para el Ayuntamiento" title={RETORNO.claim} sub={RETORNO.intro} />
       <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
         {/* Izq · gráfico de barras (efecto multiplicador) */}
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-16px_rgba(13,77,140,0.22)] sm:p-7 print-block">
@@ -249,7 +249,7 @@ export function Programa() {
   const [openMod, setOpenMod] = useState(0)
   return (
     <Section id="programa">
-      <Heading num="05" icon={Route} eyebrow="El programa BTI" title={PAQUETE.t} sub={PAQUETE.sub} />
+      <Heading num="03" icon={Route} eyebrow="El programa BTI" title={PAQUETE.t} sub={PAQUETE.sub} />
 
       <div className="mb-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="card flex flex-col justify-center bg-brand-900 p-6 text-center text-white print-block">
@@ -365,7 +365,7 @@ function ComparadorAnos() {
 export function Inversion() {
   return (
     <Section id="inversion" alt>
-      <Heading num="08" icon={Landmark} eyebrow="Inversión y modelo financiero" title="Un presupuesto transparente y escalable"
+      <Heading num="10" icon={Landmark} eyebrow="Inversión y modelo financiero" title="Un presupuesto transparente y escalable"
         sub="Fee municipal fijo de 140.000 € al año durante 3 años. Mismo importe cada anualidad; el impacto crece apalancando cofinanciación europea, no subiendo el fee." />
 
       <ComparadorAnos />
@@ -413,7 +413,7 @@ export function Inversion() {
 export function Plan() {
   return (
     <Section id="plan">
-      <Heading num="09" icon={CalendarRange} eyebrow="Plan de ejecución" title="Una implantación pensada en legislaturas"
+      <Heading num="11" icon={CalendarRange} eyebrow="Plan de ejecución" title="Una implantación pensada en legislaturas"
         sub="Hitos por fase y umbrales de decisión que modificarían el rumbo." />
       <div className="relative" data-tl>
         <ol className="relative grid gap-6 md:grid-cols-4">
@@ -453,7 +453,7 @@ export function Plan() {
 export function Prensa() {
   return (
     <Section id="prensa" alt>
-      <Heading num="10" icon={Newspaper} eyebrow="Rédito político" title="Qué dirá la prensa" sub={PRENSA_SUB} />
+      <Heading num="13" icon={Newspaper} eyebrow="Rédito político" title="Qué dirá la prensa" sub={PRENSA_SUB} />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {PRENSA.map((p, i) => (
           <Reveal key={p.titular} delay={i * 70} className="card flex h-full flex-col border-t-4 border-brand-600 p-6">
@@ -472,7 +472,7 @@ export function Gobernanza() {
   const print = useIsPrint()
   return (
     <Section id="gobernanza">
-      <Heading num="11" icon={Scale} eyebrow="Gobernanza y dirección" title="¿Quién dirige esto?"
+      <Heading num="08" icon={Scale} eyebrow="Gobernanza y dirección" title="¿Quién dirige esto?"
         sub="El Ayuntamiento controla y supervisa; la operación se externaliza. Gobernanza de triple hélice, dashboard auditable y rendición de cuentas trimestral." />
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="card p-6">
@@ -553,7 +553,7 @@ export function Gobernanza() {
 export function CuadroKpis() {
   return (
     <Section id="kpis" alt>
-      <Heading num="12" icon={Gauge} eyebrow="Cuadro de mando · KPIs" title="Cómo se mide y se justifica el gasto público"
+      <Heading num="07" icon={Gauge} eyebrow="Cuadro de mando · KPIs" title="Cómo se mide y se justifica el gasto público"
         sub="Indicadores económicos y políticos/institucionales, con rendición trimestral al Ayuntamiento." />
       <h3 className="mb-3 text-xl font-bold">KPIs económicos (metas acumuladas)</h3>
       <ResponsiveTable
@@ -600,7 +600,7 @@ export function Riesgos() {
   const [open, setOpen] = useState(0)
   return (
     <Section id="riesgos">
-      <Heading num="13" icon={ShieldAlert} eyebrow="Gestión de riesgos" title="Riesgos acotados a hitos verificables" sub={RIESGOS_SUB} />
+      <Heading num="12" icon={ShieldAlert} eyebrow="Gestión de riesgos" title="Riesgos acotados a hitos verificables" sub={RIESGOS_SUB} />
       <div className="mx-auto max-w-3xl space-y-3">
         {RIESGOS.map((it, i) => {
           const isOpen = true
@@ -738,7 +738,7 @@ const TESIS_ICONS = { Sparkles, TrendingDown, Handshake, Gauge }
 export function QueEsBti() {
   return (
     <Section id="que-es" alt>
-      <Heading num="03" icon={Building2} eyebrow="Qué es BTI" title="La infraestructura de conversión que falta" sub={QUE_ES.def} />
+      <Heading num="02" icon={Building2} eyebrow="Qué es BTI" title="La infraestructura de conversión que falta" sub={QUE_ES.def} />
 
       {/* Tesis resumida y visual (incorporada de la §02) */}
       <div className="mb-10">
@@ -878,7 +878,7 @@ export function QueEsBti() {
 export function Financiacion() {
   return (
     <Section id="financiacion">
-      <Heading num="06" icon={Wallet} eyebrow="Modelo de financiación" title="Dos fuentes de financiación para distinto fin" sub={FINANCIACION.intro} />
+      <Heading num="09" icon={Wallet} eyebrow="Modelo de financiación" title="Dos fuentes de financiación para distinto fin" sub={FINANCIACION.intro} />
       <div className="grid gap-6 lg:grid-cols-2">
         {FINANCIACION.fuentes.map((f, i) => (
           <Reveal key={f.n} delay={i * 80} className={`card flex h-full flex-col p-6 ${i === 0 ? 'border-2 border-brand-200' : ''}`}>

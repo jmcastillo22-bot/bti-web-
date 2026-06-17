@@ -8,7 +8,7 @@ export default function Hero() {
     <section id="top" className="hero-bg relative overflow-hidden pt-28 pb-16 text-white sm:pt-32 sm:pb-20">
       <img src="/assets/hero-bti.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""
         aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-[0.5]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#072D54] via-[#072D54]/70 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-800 via-brand-800/70 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '52px 52px' }} />
       <div className="container-c relative">

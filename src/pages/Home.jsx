@@ -33,18 +33,18 @@ export default function Home() {
         {rest && (
           <>
             <CosteNoActuar />
-            <ImpactoEsperado />
             <QueEsBti />
-            <Evidencia />
             <Programa />
-            <Financiacion />
+            <Evidencia />
+            <ImpactoEsperado />
             <Retorno />
+            <CuadroKpis />
+            <Gobernanza />
+            <Financiacion />
             <Inversion />
             <Plan />
-            <Prensa />
-            <Gobernanza />
-            <CuadroKpis />
             <Riesgos />
+            <Prensa />
             <Faq />
             <Cierre />
           </>
