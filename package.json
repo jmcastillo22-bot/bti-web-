@@ -10,7 +10,9 @@
     "preview": "vite preview --port 4173 --host 127.0.0.1",
     "dossier": "node scripts/generate-dossier.mjs",
     "verify:pdf": "bash scripts/verify-dossier.sh",
-    "build:full": "vite build && node scripts/generate-dossier.mjs && bash scripts/verify-dossier.sh"
+    "build:full": "vite build && node scripts/generate-dossier.mjs && bash scripts/verify-dossier.sh",
+    "deploy:beta": "bash ops/deploy.sh innovation-hub",
+    "deploy:prod-incubator": "bash ops/deploy.sh incubator"
   },
   "dependencies": {
     "gsap": "^3.15.0",
