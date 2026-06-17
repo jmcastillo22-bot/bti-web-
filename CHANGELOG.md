@@ -1,5 +1,27 @@
 # CHANGELOG — BTI · Boadilla Tech Innovation Hub
 
+## 2026-06-17 — Producción: §01 "El reto" rediseñada a TEMA CLARO (quirúrgico)
+
+El owner pidió llevar a producción SOLO el rediseño de la §01 «El reto» de beta
+(tema claro, mayor impacto), sin mover el resto del Incubator. Como su source está
+perdido (build minificado), se editó **directamente el bundle publicado**.
+- **Búsqueda de fuente**: confirmado que NO existe source Incubator fiable (file-history
+  sin árbol completo; reconstrucción 2026-06-16 descartada por «moverse todo»). Vía única
+  = edición quirúrgica, como las entradas previas.
+- **Cambio**: reemplazada `function __coste()` por el diseño claro (cifra-héroe ~10 % con
+  gradiente, logo-wall de 6 incubadoras con monograma + contador, activos con tile, label
+  «Boadilla lo tiene pero no capitaliza»). CSS `.coste-*` reescrito a tema claro en
+  `index-CJxViqk-.css` (Tailwind purgado → CSS propio; iconos = SVG inline). Heading sin
+  `dark`. Refs del bundle `e`=jsx / `m`=Heading.
+- **Gotcha resuelto**: reglas residuales `.coste-card p{color:#dbe5f3}` de la inyección dark
+  previa pisaban el color (specificity 0,1,1) → la limpieza ahora borra TODAS las `.coste-*`.
+- **Herramienta**: `ops/patch/inject-coste-light.mjs` (backup-safe, brace-match de __coste,
+  `node --check` antes de escribir). Verificado en COPIA antes de prod.
+- **Verificación en vivo**: HTTP 200; título sigue «Incubator»; `#coste` visible; `.coste-body`
+  color rgb(51,65,85); **0 errores de consola**; resto del sitio intacto.
+- **Backup**: `bti_prod_preCosteLight_20260617_124045`. Guarda `.theme=incubator` sellada.
+- **Rollback**: `rsync -a --delete /opt/osigc/backups/bti_prod_preCosteLight_20260617_124045/ /home/user/web/bti.osigc.cloud/public_html/ && chown -R user:user /home/user/web/bti.osigc.cloud/public_html`
+
 ## 2026-06-17 — Producción: hero = contenido de beta (sin imagen de fondo)
 
 El owner pidió traer al hero de prod la **información/botones/todo de beta EXCEPTO la imagen de
