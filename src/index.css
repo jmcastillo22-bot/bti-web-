@@ -109,6 +109,9 @@
      padding vertical de sección, manteniendo la garantía de no-corte. */
   html { font-size: 14.5px; }
   .dossier-content > section { padding-top: 1.4rem !important; padding-bottom: 1.4rem !important; }
+  /* Portada: encajar en una página imprimible (A4 297mm − márgenes 22+18 = 257mm)
+     para que su pie no se desborde a una página 2 casi vacía. */
+  .dossier-cover { min-height: 0 !important; height: 256mm !important; }
   /* Rejillas multicolumna densas; cada tarjeta protegida (no se parte entre páginas). */
   .dossier-content [class*="grid-cols"] > * { break-inside: avoid; }
   /* Forzar tabla de escritorio (papel) y ocultar las cards móviles, que se solapan en A4 */
@@ -122,4 +125,5 @@
 .print-doc .dossier-content > section { break-before: page; }
 .print-doc .card, .print-doc table, .print-doc .chart-box, .print-doc details { break-inside: avoid; }
 .print-doc .dossier-content > section { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+.print-doc .dossier-cover { min-height: 0; height: 256mm; }
 .print-doc .dossier-content [class*="grid-cols"] > * { break-inside: avoid; }
