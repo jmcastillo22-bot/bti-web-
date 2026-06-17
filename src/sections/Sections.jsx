@@ -53,7 +53,7 @@ export function ImpactoEsperado() {
   const yrLabel = { a1: 'Año 1', a2: 'Año 2', a3: 'Año 3' }[yr]
   return (
     <Section id="impacto" alt>
-      <Heading num="03" icon={TrendingUp} eyebrow="Impacto esperado" title={D.t} sub={D.sub} />
+      <Heading num="02" icon={TrendingUp} eyebrow="Impacto esperado" title={D.t} sub={D.sub} />
       <p className="-mt-2 text-[13px] italic text-slate-500">{D.destacadosNota}</p>
 
       {/* selector de años */}
@@ -110,7 +110,7 @@ export function Retorno() {
   const max = E.axisMax || Math.max(...E.bars.map((x) => x.valor))
   return (
     <Section id="retorno">
-      <Heading num="04" icon={Coins} eyebrow="Retorno para el Ayuntamiento" title={RETORNO.claim} sub={RETORNO.intro} />
+      <Heading num="03" icon={Coins} eyebrow="Retorno para el Ayuntamiento" title={RETORNO.claim} sub={RETORNO.intro} />
       <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
         {/* Izq · gráfico de barras (efecto multiplicador) */}
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-16px_rgba(13,77,140,0.22)] sm:p-7 print-block">
@@ -155,7 +155,7 @@ export function Retorno() {
 export function Ecosistema() {
   return (
     <Section id="ecosistema">
-      <Heading num="06" icon={Network} eyebrow="El ecosistema de Boadilla" title={ECOSISTEMA.claim} sub={ECOSISTEMA.intro} />
+      <Heading num="05" icon={Network} eyebrow="El ecosistema de Boadilla" title={ECOSISTEMA.claim} sub={ECOSISTEMA.intro} />
 
       <h3 className="mb-4 text-xl font-bold">Un ecosistema emprendedor ya en marcha</h3>
       <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -239,7 +239,7 @@ export function Ecosistema() {
 export function Evidencia() {
   return (
     <Section id="evidencia" alt>
-      <Heading num="07" icon={BarChart3} eyebrow="Investigación y validación" title="La propuesta, respaldada con evidencia"
+      <Heading num="06" icon={BarChart3} eyebrow="Investigación y validación" title="La propuesta, respaldada con evidencia"
         sub="No es un folleto: cada afirmación clave va con su dato y su fuente." />
 
       <h3 className="mb-4 text-xl font-bold">{MEJORES.t}</h3>
@@ -332,7 +332,7 @@ export function Programa() {
   const [openMod, setOpenMod] = useState(0)
   return (
     <Section id="programa">
-      <Heading num="08" icon={Route} eyebrow="El programa BTI" title={PAQUETE.t} sub={PAQUETE.sub} />
+      <Heading num="07" icon={Route} eyebrow="El programa BTI" title={PAQUETE.t} sub={PAQUETE.sub} />
 
       <div className="mb-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="card flex flex-col justify-center bg-brand-900 p-6 text-center text-white print-block">
@@ -448,7 +448,7 @@ function ComparadorAnos() {
 export function Inversion() {
   return (
     <Section id="inversion" alt>
-      <Heading num="10" icon={Landmark} eyebrow="Inversión y modelo financiero" title="Un presupuesto transparente y escalable"
+      <Heading num="09" icon={Landmark} eyebrow="Inversión y modelo financiero" title="Un presupuesto transparente y escalable"
         sub="Fee municipal fijo de 140.000 € al año durante 3 años. Mismo importe cada anualidad; el impacto crece apalancando cofinanciación europea, no subiendo el fee." />
 
       <ComparadorAnos />
@@ -492,7 +492,7 @@ export function Inversion() {
 export function Plan() {
   return (
     <Section id="plan">
-      <Heading num="11" icon={CalendarRange} eyebrow="Plan de ejecución" title="Una implantación pensada en legislaturas"
+      <Heading num="10" icon={CalendarRange} eyebrow="Plan de ejecución" title="Una implantación pensada en legislaturas"
         sub="Hitos por fase y umbrales de decisión que modificarían el rumbo." />
       <div className="relative" data-tl>
         <ol className="relative grid gap-6 md:grid-cols-4">
@@ -532,7 +532,7 @@ export function Plan() {
 export function Prensa() {
   return (
     <Section id="prensa" alt>
-      <Heading num="12" icon={Newspaper} eyebrow="Rédito político" title="Qué dirá la prensa" sub={PRENSA_SUB} />
+      <Heading num="11" icon={Newspaper} eyebrow="Rédito político" title="Qué dirá la prensa" sub={PRENSA_SUB} />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {PRENSA.map((p, i) => (
           <Reveal key={p.titular} delay={i * 70} className="card flex h-full flex-col border-t-4 border-brand-600 p-6">
@@ -551,7 +551,7 @@ export function Gobernanza() {
   const print = useIsPrint()
   return (
     <Section id="gobernanza">
-      <Heading num="13" icon={Scale} eyebrow="Gobernanza y dirección" title="¿Quién dirige esto?"
+      <Heading num="12" icon={Scale} eyebrow="Gobernanza y dirección" title="¿Quién dirige esto?"
         sub="El Ayuntamiento controla y supervisa; la operación se externaliza. Gobernanza de triple hélice, dashboard auditable y rendición de cuentas trimestral." />
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="card p-6">
@@ -632,7 +632,7 @@ export function Gobernanza() {
 export function CuadroKpis() {
   return (
     <Section id="kpis" alt>
-      <Heading num="14" icon={Gauge} eyebrow="Cuadro de mando · KPIs" title="Cómo se mide y se justifica el gasto público"
+      <Heading num="13" icon={Gauge} eyebrow="Cuadro de mando · KPIs" title="Cómo se mide y se justifica el gasto público"
         sub="Indicadores económicos y políticos/institucionales, con rendición trimestral al Ayuntamiento." />
       <h3 className="mb-3 text-xl font-bold">KPIs económicos (metas acumuladas)</h3>
       <ResponsiveTable
@@ -679,7 +679,7 @@ export function Riesgos() {
   const [open, setOpen] = useState(0)
   return (
     <Section id="riesgos">
-      <Heading num="15" icon={ShieldAlert} eyebrow="Gestión de riesgos" title="Riesgos acotados a hitos verificables" sub={RIESGOS_SUB} />
+      <Heading num="14" icon={ShieldAlert} eyebrow="Gestión de riesgos" title="Riesgos acotados a hitos verificables" sub={RIESGOS_SUB} />
       <div className="mx-auto max-w-3xl space-y-3">
         {RIESGOS.map((it, i) => {
           const isOpen = true
@@ -706,7 +706,7 @@ export function Faq() {
   const items = FAQ.filter((f) => !q || norm(f.q + ' ' + f.a).includes(norm(q)))
   return (
     <Section id="faq" alt>
-      <Heading num="16" icon={HelpCircle} eyebrow="Preguntas frecuentes" title="Lo que un concejal se pregunta" />
+      <Heading num="15" icon={HelpCircle} eyebrow="Preguntas frecuentes" title="Lo que un concejal se pregunta" />
       <div className="no-print mb-5">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar en las preguntas…" aria-label="Buscar en las preguntas frecuentes"
@@ -811,34 +811,13 @@ export function CosteNoActuar() {
   )
 }
 
-/* (recuperado) TESIS */
-export function Tesis() {
-  return (
-    <Section id="tesis" alt>
-      <Heading num="02" icon={Target} eyebrow="Tesis" title={TESIS.claim} sub={TESIS.body} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {TESIS.mensajes.map((m, i) => (
-          <Reveal key={m.t} delay={i * 70} className="card p-5">
-            <div className="font-display text-2xl font-extrabold text-brand-200">{String(i + 1).padStart(2, '0')}</div>
-            <h3 className="mt-1 font-display font-semibold text-brand-800">{m.t}</h3>
-            <p className="mt-2 text-sm text-slate-600">{m.d}</p>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  )
-}
-
 /* (recuperado) QUÉ ES BTI (+ verticales + proceso) */
 const TESIS_ICONS = { Sparkles, TrendingDown, Handshake, Gauge }
 
 export function QueEsBti() {
   return (
     <Section id="que-es" alt>
-      <Heading num="05" icon={Building2} eyebrow="Qué es BTI" title="La infraestructura de conversión que falta" sub={QUE_ES.def} />
-      <Reveal className="mb-8 max-w-3xl rounded-2xl border-l-4 border-brand-600 bg-brand-50/60 px-5 py-4 sm:px-6 sm:py-5">
-        <p className="font-display text-lg font-semibold leading-snug text-slate-800 sm:text-xl">{QUE_ES.lead}</p>
-      </Reveal>
+      <Heading num="04" icon={Building2} eyebrow="Qué es BTI" title="La infraestructura de conversión que falta" sub={QUE_ES.def} />
 
       {/* Tesis resumida y visual (incorporada de la §02) */}
       <div className="mb-10">
@@ -876,27 +855,8 @@ export function QueEsBti() {
           <Logo variant="light" className="scale-[1.7]" />
         </div>
       </div>
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl bg-brand-900 p-6 text-white print-block">
-          <h4 className="font-display text-lg font-bold text-white">El modelo, en una frase</h4>
-          <p className="mt-2 text-brand-100">{QUE_ES.modelo}</p>
-        </div>
-        <div className="rounded-2xl border border-brand-200 bg-brand-50 p-6 print-block">
-          <h4 className="font-display text-lg font-bold text-brand-900">{QUE_ES.verticales.t}</h4>
-          <p className="mt-2 text-slate-700">{QUE_ES.verticales.d}</p>
-          <p className="mt-4 text-sm font-semibold text-brand-800">{ECOSISTEMA.complementario.t}</p>
-          <ul className="mt-2 space-y-2">
-            {ECOSISTEMA.complementario.items.map((it) => (
-              <li key={it.p} className="text-sm">
-                <span className="font-semibold text-brand-800">{it.p}</span> <span className="text-slate-600">· {it.o}</span>
-                <span className="block text-slate-600">{it.d}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm font-semibold text-brand-800">{ECOSISTEMA.complementario.notaTitulo}</p>
-          <p className="mt-1 text-sm text-slate-600">{ECOSISTEMA.complementario.nota}</p>
-        </div>
-      </div>
+
+      {/* Cómo funciona: el itinerario */}
       <h3 className="mb-6 mt-12 text-xl font-bold">Cómo funciona: el itinerario, paso a paso</h3>
       <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {PROCESO.map((p, i) => (
@@ -908,6 +868,29 @@ export function QueEsBti() {
           </Reveal>
         ))}
       </ol>
+
+      {/* El modelo, en una frase — banda destacada */}
+      <div className="mt-12 overflow-hidden rounded-3xl bg-brand-900 p-7 text-center text-white shadow-card print-block sm:p-10">
+        <h3 className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-300">El modelo, en una frase</h3>
+        <p className="mx-auto mt-3 max-w-3xl font-display text-xl font-semibold leading-snug text-white sm:text-2xl">{QUE_ES.modelo}</p>
+      </div>
+
+      {/* Las verticales del programa */}
+      <div className="mt-8 rounded-3xl border border-brand-200 bg-brand-50 p-6 print-block sm:p-8">
+        <h3 className="font-display text-lg font-bold text-brand-900">{QUE_ES.verticales.t}</h3>
+        <p className="mt-2 max-w-3xl text-slate-700">{QUE_ES.verticales.d}</p>
+        <p className="mt-5 text-sm font-semibold text-brand-800">{ECOSISTEMA.complementario.t}</p>
+        <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+          {ECOSISTEMA.complementario.items.map((it) => (
+            <li key={it.p} className="text-sm">
+              <span className="font-semibold text-brand-800">{it.p}</span> <span className="text-slate-600">· {it.o}</span>
+              <span className="block text-slate-600">{it.d}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm font-semibold text-brand-800">{ECOSISTEMA.complementario.notaTitulo}</p>
+        <p className="mt-1 text-sm text-slate-600">{ECOSISTEMA.complementario.nota}</p>
+      </div>
     </Section>
   )
 }
@@ -916,7 +899,7 @@ export function QueEsBti() {
 export function Financiacion() {
   return (
     <Section id="financiacion">
-      <Heading num="09" icon={Wallet} eyebrow="Modelo de financiación" title="Dos fuentes de financiación para distinto fin" sub={FINANCIACION.intro} />
+      <Heading num="08" icon={Wallet} eyebrow="Modelo de financiación" title="Dos fuentes de financiación para distinto fin" sub={FINANCIACION.intro} />
       <div className="grid gap-6 lg:grid-cols-2">
         {FINANCIACION.fuentes.map((f, i) => (
           <Reveal key={f.n} delay={i * 80} className={`card flex h-full flex-col p-6 ${i === 0 ? 'border-2 border-brand-200' : ''}`}>

@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from '../components/Logo'
-import { CosteNoActuar, Tesis, ImpactoEsperado, Retorno, QueEsBti, Ecosistema, Evidencia, Programa, Financiacion, Inversion, Plan, Prensa, Gobernanza, CuadroKpis, Riesgos, Faq, Cierre } from '../sections/Sections'
+import { CosteNoActuar, ImpactoEsperado, Retorno, QueEsBti, Ecosistema, Evidencia, Programa, Financiacion, Inversion, Plan, Prensa, Gobernanza, CuadroKpis, Riesgos, Faq, Cierre } from '../sections/Sections'
 import { CALCOM, BRAND, INVERSION } from '../data/content'
 
 // Modo presentación: secciones clave como diapositivas navegables con el teclado.
@@ -19,7 +19,6 @@ const SLIDES = [
     </div>
   ) },
   { t: 'El coste de no actuar', dark: false, render: () => <CosteNoActuar /> },
-  { t: 'Tesis', dark: false, render: () => <Tesis /> },
   { t: 'Impacto esperado', dark: false, render: () => <ImpactoEsperado /> },
   { t: 'Retorno para el Ayuntamiento', dark: false, render: () => <Retorno /> },
   { t: 'Qué es BTI', dark: false, render: () => <QueEsBti /> },
