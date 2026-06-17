@@ -1,5 +1,24 @@
 # CHANGELOG — BTI · Boadilla Tech Innovation Hub
 
+## 2026-06-17 — Producción: 120→140, "es inversión", emojis fuera (quirúrgico)
+
+El owner descartó promover beta; pidió cambiar info/visuales en el build Incubator y
+"eliminar los iconos si no se puede". Edición directa del bundle publicado (sin source).
+- 120.000 → 140.000 (`12e4`→`14e4` ×8) y "120 k€"→"140 k€" ×4 en index/Dashboard/ScenarioComparator
+  (contador "Cuota", comparador tier y `cuota`). Coste/hab ya era 2 € (rango "11,8 €" intacto).
+- "No es un gasto: es capital semilla" → "No es un gasto: es una inversión".
+- Emojis (🚀👥📈🎓★✔) ELIMINADOS: son strings en datos; no se puede inyectar SVG fiable en el
+  bundle minificado. Las cards de Impacto quedan limpias (sin badge roto). Verificado en COPIA.
+- Herramienta: ops/patch/prod-140-emojis.mjs (node --check por chunk antes de escribir).
+- Verificación en vivo: HTTP 200; 0 "capital semilla"/120; "es una inversión" y 140 presentes;
+  0 emojis; 0 errores de consola.
+- NO hecho (estructural, inviable en bundle sin fuente): añadir Año 2 al selector/tabla de
+  Impacto (prod solo tiene Año 1/Año 3) y la sección "Quién dirige BTI" en Gobernanza. Eso
+  requiere el fuente Incubator (inexistente) o promover beta.
+- Backup: `bti_prod_pre140emoji_20260617_172154`.
+- Rollback: `rsync -a --delete /opt/osigc/backups/bti_prod_pre140emoji_20260617_172154/ /home/user/web/bti.osigc.cloud/public_html/ && chown -R user:user /home/user/web/bti.osigc.cloud/public_html`
+
+
 ## 2026-06-17 — Producción: §01 "El reto" rediseñada a TEMA CLARO (quirúrgico)
 
 El owner pidió llevar a producción SOLO el rediseño de la §01 «El reto» de beta

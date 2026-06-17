@@ -19,12 +19,10 @@ export const STATUS = {
   hito: 'Presentación a Alcaldía e Intervención',
 }
 
-// Menú · 7 hitos del arco, en orden de scroll (Evidencia→Modelo/Programa,
-// Retorno/KPIs→Impacto, Financiación/Plan→Inversión quedan agrupados).
+// Menú · hitos del arco en orden de scroll. Reto+Modelo+Programa se agrupan en
+// "La propuesta" (ancla al inicio del bloque); el resto agrupa sus subsecciones.
 export const NAV = [
-  { id: 'coste', label: 'Reto' },
-  { id: 'que-es', label: 'Modelo' },
-  { id: 'programa', label: 'Programa' },
+  { id: 'coste', label: 'La propuesta' },
   { id: 'impacto', label: 'Impacto' },
   { id: 'gobernanza', label: 'Gobernanza' },
   { id: 'inversion', label: 'Inversión' },
