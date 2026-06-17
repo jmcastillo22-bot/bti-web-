@@ -834,6 +834,9 @@ export function QueEsBti() {
   return (
     <Section id="que-es" alt>
       <Heading num="05" icon={Building2} eyebrow="Qué es BTI" title="La infraestructura de conversión que falta" sub={QUE_ES.def} />
+      <Reveal className="mb-8 max-w-3xl rounded-2xl border-l-4 border-brand-600 bg-brand-50/60 px-5 py-4 sm:px-6 sm:py-5">
+        <p className="font-display text-lg font-semibold leading-snug text-slate-800 sm:text-xl">{QUE_ES.lead}</p>
+      </Reveal>
       <div className="grid gap-8 lg:grid-cols-[1.45fr_1fr]">
         <div>
           <h3 className="mb-4 text-xl font-bold">Qué conecta BTI</h3>

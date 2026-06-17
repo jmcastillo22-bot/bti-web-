@@ -124,6 +124,7 @@ export const COSTE = {
 // ── 5 · QUÉ ES BTI ──────────────────────────────────────────────────────────
 export const QUE_ES = {
   def: 'La infraestructura de conversión del municipio: un contrato de servicios que conecta los activos de Boadilla en un itinerario de captación, activación y escalado, con gobernanza de triple hélice.',
+  lead: 'BTI conecta lo que Boadilla ya tiene con la infraestructura que falta para convertirlo en empresas, empleo cualificado e inversión anclada en el municipio.',
   conecta: [
     { t: 'Centro de Empresas Municipal', d: 'Sede física que reduce el CAPEX inicial.' },
     { t: 'Clúster de Computación Cuántica', d: 'Primero de España, con sede en Boadilla: laboratorio deep-tech.', star: true },
