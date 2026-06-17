@@ -1,0 +1,6 @@
+# Sitio privado. Los bots de preview (WhatsApp, LinkedIn, Slack…) deben poder leer
+# las meta OG, por eso NO bloqueamos por robots.txt. La no-indexación la garantiza
+# la meta <meta name="robots" content="noindex"> del HTML (la respetan los buscadores;
+# los preview-bots la ignoran y muestran la tarjeta). Para hacerlo público: quitar esa meta.
+User-agent: *
+Allow: /

@@ -1,0 +1,11 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch({ args:['--no-sandbox'] })
+const p = await b.newPage({ viewport:{width:1280,height:900} })
+await p.goto('https://bti.osigc.cloud/', { waitUntil:'networkidle' })
+await p.waitForTimeout(2000)
+const sections = await p.$$eval('section', els=>els.length)
+const cal = await p.$$eval('a[href*="cal.osigc.com"]', els=>els.map(e=>e.getAttribute('href')))
+console.log('secciones renderizadas:', sections)
+console.log('cal links:', [...new Set(cal)])
+await p.screenshot({ path:'/root/qa_live_full.png', fullPage:true })
+await b.close(); process.exit(0)

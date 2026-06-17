@@ -1,0 +1,15 @@
+# deps y build
+node_modules/
+dist/
+
+# backups de parches / temporales
+*.bak
+*.bak.*
+*.tmp
+
+# capturas QA sueltas en raíz (no son fuente)
+/_*.png
+/bti_*.png
+
+# OS
+.DS_Store

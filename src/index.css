@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background-color: #F7F9FC; color: #212121;
+    font-family: 'Inter', Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; min-height: 100dvh;
+  }
+  h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; color: #072D54; line-height: 1.15; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid #0D4D8C; outline-offset: 2px; border-radius: 4px; }
+  img { max-width: 100%; height: auto; display: block; }
+}
+
+@layer components {
+  .container-c { @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8; }
+  .eyebrow { @apply text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-display font-semibold text-white transition hover:bg-brand-700 active:scale-[0.98] focus-visible:outline-brand-900; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 font-display font-semibold text-white transition hover:bg-white hover:text-brand-800 active:scale-[0.98]; }
+  .btn-ghost-dark { @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-600/40 px-6 py-3 font-display font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white active:scale-[0.98]; }
+  .card { @apply rounded-2xl bg-white shadow-card; }
+  .chip { @apply inline-block rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700; }
+  .text-gradient { background: linear-gradient(135deg, #4B75C4, #0D4D8C); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+}
+
+/* Modo presentación: cuerpo grande para proyector (legible a 3 m) */
+.presento { font-size: 19px; }
+.presento p { font-size: 1.15rem; }
+.presento .container-c { max-width: 1200px; }
+
+/* ===== Animación premium (Fase 1) · estado de reposo SIEMPRE visible ===== */
+.hero-bg {
+  background:
+    radial-gradient(60% 80% at 18% 18%, rgba(13,77,140,0.55) 0, transparent 60%),
+    radial-gradient(50% 70% at 85% 8%, rgba(75,117,196,0.45) 0, transparent 55%),
+    radial-gradient(70% 90% at 50% 100%, rgba(7,45,84,0.6) 0, transparent 60%),
+    #041D38;
+  background-size: 160% 160%, 160% 160%, 160% 160%, 100% 100%;
+  animation: heroMesh 26s ease-in-out infinite;
+}
+@keyframes heroMesh {
+  0%, 100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+  50%      { background-position: 30% 20%, 70% 30%, 40% 70%, 0 0; }
+}
+.heroword { display: inline-block; margin-right: 0.26em; opacity: 1; animation: wordIn .6s both; }
+@keyframes wordIn { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-stat { opacity: 1; animation: blurIn .8s both; }
+@keyframes blurIn { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: none; } }
+
+/* Marquee de referencias (pausa al hover) */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: inline-flex; gap: 2.5rem; white-space: nowrap; animation: marquee 28s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Glow rotatorio (conic) solo en la tarjeta "Recomendado" */
+.glow-reco { position: relative; }
+.glow-reco::before {
+  content: ""; position: absolute; inset: -2px; border-radius: 1rem; z-index: 0; padding: 2px;
+  background: conic-gradient(from var(--ang, 0deg), transparent 0 70%, #FBBF24 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spinGlow 4s linear infinite;
+}
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes spinGlow { to { --ang: 360deg; } }
+
+/* Timeline SVG draw-on-scroll */
+.tl-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease-out; }
+.tl-line.drawn { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .hero-bg { background-position: 0 0; }
+}
+
+/* ===== Modo dosier / impresión =====
+   Los márgenes y el encabezado/pie los gestiona Playwright (page.pdf). */
+@page { size: A4 portrait; }
+
+.print-doc { background: #fff; }
+
+/* Activas durante la generación del PDF (Playwright emulateMedia('print')) */
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  /* Capa de texto limpia: sin tracking que parta palabras al extraer */
+  .eyebrow, .sec-num, [class*="tracking-"] { letter-spacing: normal !important; }
+  /* Sin animaciones ni transformaciones que descoloquen el texto */
+  * { animation: none !important; transition: none !important; }
+  /* Cada sección numerada abre página; nada se corta a mitad */
+  .dossier-content > section { break-before: page; }
+  .card, .kpi, figure, .chart-box, table, .print-block, details, li { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  p { orphans: 3; widows: 3; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  .chart-box { height: auto !important; }
+  .dossier-content { width: 100%; }
+  /* Forzar tabla de escritorio (papel) y ocultar las cards móviles, que se solapan en A4 */
+  .rt-desktop { display: block !important; }
+  .rt-cards { display: none !important; }
+}
+
+/* Refuerzo explícito en la clase (algunos navegadores no resuelven el grupo @media print, .print-doc) */
+.print-doc .no-print { display: none !important; }
+.print-doc .eyebrow, .print-doc .sec-num { letter-spacing: normal !important; }
+.print-doc .dossier-content > section { break-before: page; }
+.print-doc .card, .print-doc table, .print-doc .chart-box, .print-doc details { break-inside: avoid; }

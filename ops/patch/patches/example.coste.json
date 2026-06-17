@@ -1,0 +1,15 @@
+{
+  "_doc": "Ejemplo real: reduce el copy de la sección 01 'El reto' (CosteNoActuar) EN PRODUCCIÓN sin recompilar. Anclas = string-literals que sobreviven a la minificación. expectCount obliga a 1 coincidencia exacta o aborta.",
+  "edits": [
+    {
+      "id": "coste-sub",
+      "expectCount": 1,
+      "find": "sub:\"Sin infraestructura local, el valor que generan los activos de Boadilla se materializa fuera del municipio.\"",
+      "replace": "sub:\"Sin infraestructura local, el valor que genera Boadilla se materializa fuera del municipio.\""
+    }
+  ],
+  "smokeExpect": [
+    "El coste de no actuar",
+    "el valor que genera Boadilla se materializa fuera"
+  ]
+}

@@ -1,0 +1,867 @@
+import { useState, lazy, Suspense } from 'react'
+import { Section, Heading, Reveal, ImpactPill } from '../components/primitives'
+import ResponsiveTable from '../components/ResponsiveTable'
+import Accordion from '../components/Accordion'
+import Calculator from '../components/Calculator'
+import Counter from '../components/Counter'
+import Logo from '../components/Logo'
+import { useInView, useIsPrint } from '../lib/hooks'
+import { track } from '../lib/analytics'
+import {
+  IMPACTO_ESPERADO, RETORNO, ECOSISTEMA, MEJORES, BENCHMARK, BENCHMARK_LECTURAS, BENCHMARK_MARQUEE,
+  BENCH_COSTE, BTI_DISTINTO, PAQUETE, METODO, EMBUDO, COHORTE_MIX, COHORTE_NOTA,
+  INVERSION, EVOLUCION, GASTOS_PARTIDA, GASTOS_TOTAL, TRAYECTORIA, TRAYECTORIA_NOTA, VIVERO, VIVERO_NOTA,
+  PLAN, PLAN_ALERTAS, PRENSA, PRENSA_SUB, GOBERNANZA, GOBERNANZA_ORG, DIRECTOR,
+  KPIS, KPIS_POLITICOS, KPIS_VALIDACION, KPIS_NOTA, APALANCAMIENTO, RIESGOS, RIESGOS_SUB,
+  FAQ, CIERRE, CALCOM, PDF_PATH,
+  TESIS, COSTE, QUE_ES, PROCESO, FINANCIACION, EFECTO_MULT,
+} from '../data/content'
+import { PARTIDA_COLOR } from '../lib/dataColors'
+import {
+  TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
+  Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
+  Target, TrendingDown, Building2, Wallet,
+} from 'lucide-react'
+
+const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
+const FunnelChart = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.FunnelChart })))
+
+const ChartSkel = ({ h = 280 }) => (
+  <div className="flex items-center justify-center rounded-xl bg-slate-100 text-sm text-slate-600" style={{ height: h }}>Cargando gráfica…</div>
+)
+function Chart({ children, h }) {
+  const print = useIsPrint()
+  const [ref, inView] = useInView({ threshold: 0, rootMargin: '300px' })
+  return (
+    <div ref={ref}>
+      {print || inView ? <Suspense fallback={<ChartSkel h={h} />}>{children}</Suspense> : <ChartSkel h={h} />}
+    </div>
+  )
+}
+
+const eurNum = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0
+
+/* 01 · IMPACTO ESPERADO */
+export function ImpactoEsperado() {
+  return (
+    <Section id="impacto" alt>
+      <Heading num="03" icon={TrendingUp} eyebrow="Impacto esperado" title={IMPACTO_ESPERADO.t} sub={IMPACTO_ESPERADO.sub} />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {IMPACTO_ESPERADO.destacados.map((s, i) => (
+          <Reveal key={s.l} delay={i * 60} className="card p-5 text-center">
+            <div className="font-display text-4xl font-extrabold text-brand-700">{s.v}</div>
+            <div className="mt-1 text-sm text-slate-600">{s.l}</div>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-3 text-[13px] italic text-slate-500">{IMPACTO_ESPERADO.destacadosNota}</p>
+      <div className="mt-6">
+        <ResponsiveTable
+          caption="Impacto esperado Año 1 / Año 2 / Año 3"
+          cols={[
+            { key: 'ind', label: 'Indicador', strong: true },
+            { key: 'a1', label: 'Año 1', align: 'right' },
+            { key: 'a2', label: 'Año 2', align: 'right' },
+            { key: 'a3', label: 'Año 3', align: 'right', highlightCol: true },
+          ]}
+          rows={IMPACTO_ESPERADO.tabla}
+        />
+        <p className="mt-3 text-[13px] italic text-slate-500">{IMPACTO_ESPERADO.tablaNota}</p>
+      </div>
+    </Section>
+  )
+}
+
+/* 02 · RETORNO PARA EL AYUNTAMIENTO */
+export function Retorno() {
+  const max = Math.max(...EFECTO_MULT.bars.map((x) => x.valor))
+  return (
+    <Section id="retorno">
+      <div className="rounded-3xl bg-brand-900 px-6 py-12 text-white shadow-card sm:px-10 sm:py-14 lg:px-16">
+        <Heading num="04" icon={Coins} eyebrow="Retorno para el Ayuntamiento" title={RETORNO.claim} dark sub={RETORNO.intro} />
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Efecto multiplicador */}
+          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 print-block">
+            <h3 className="font-display font-semibold text-white">{EFECTO_MULT.titulo}</h3>
+            <p className="mt-1 text-xs text-brand-200">{EFECTO_MULT.sub}</p>
+            <div className="mt-5 space-y-4">
+              {EFECTO_MULT.bars.map((bar) => (
+                <div key={bar.name}>
+                  <div className="mb-1 flex items-baseline justify-between text-sm">
+                    <span className="text-brand-100">{bar.name}</span>
+                    <span className="tabular-nums font-semibold text-white">{bar.valor.toLocaleString('es-ES')} k€</span>
+                  </div>
+                  <div className="h-3 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full rounded-full" style={{ width: `${(bar.valor / max) * 100}%`, background: bar.color }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* Tarjetas de retorno */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {RETORNO.cards.map((c, i) => (
+              <Reveal key={c.t} delay={i * 60} className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+                <h3 className="font-display font-semibold text-white">{c.t}</h3>
+                <p className="mt-1.5 text-sm text-brand-100">{c.d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+        {/* Botón/banner inferior */}
+        <div className="mt-8 rounded-2xl bg-brand-700 px-6 py-5 text-center font-display text-lg font-semibold text-white print-block">
+          {EFECTO_MULT.banner}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+/* 03 · EL ECOSISTEMA DE BOADILLA */
+export function Ecosistema() {
+  return (
+    <Section id="ecosistema">
+      <Heading num="06" icon={Network} eyebrow="El ecosistema de Boadilla" title={ECOSISTEMA.claim} sub={ECOSISTEMA.intro} />
+
+      <h3 className="mb-4 text-xl font-bold">Un ecosistema emprendedor ya en marcha</h3>
+      <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ECOSISTEMA.recursos.map((r, i) => (
+          <Reveal key={r.t} delay={i * 50} className={`card p-5 ${r.star ? 'ring-2 ring-amber-300 bg-gradient-to-br from-white to-amber-50' : ''}`}>
+            <div className="flex items-start justify-between gap-2">
+              <h4 className="font-display font-semibold text-brand-800">{r.t}</h4>
+              {r.star && <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-brand-900">ACTIVO ÚNICO</span>}
+            </div>
+            <p className="mt-2 text-sm text-slate-600">{r.d}</p>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="mb-10 rounded-2xl bg-brand-50 p-6 print-block">
+        <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+          <div className="text-center">
+            <div className="eyebrow mb-2 text-brand-700">Recursos actuales</div>
+            <div className="flex flex-wrap justify-center gap-1.5">{ECOSISTEMA.flujo.recursos.map((r) => <span key={r} className="chip">{r}</span>)}</div>
+          </div>
+          <div className="text-center text-2xl font-bold text-brand-400">→</div>
+          <div className="text-center">
+            <div className="eyebrow mb-2 text-brand-700">Capa BTI</div>
+            <div className="rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white">{ECOSISTEMA.flujo.capa}</div>
+          </div>
+          <div className="text-center text-2xl font-bold text-brand-400">→</div>
+          <div className="text-center">
+            <div className="eyebrow mb-2 text-brand-700">Resultados</div>
+            <div className="flex flex-wrap justify-center gap-1.5">{ECOSISTEMA.flujo.resultados.map((r) => <span key={r} className="chip">{r}</span>)}</div>
+          </div>
+        </div>
+        <p className="mt-5 text-center font-display text-lg font-semibold italic text-brand-800">«{ECOSISTEMA.flujo.quote}»</p>
+      </div>
+
+      <h3 className="mb-4 text-xl font-bold">Hoy en Boadilla → Qué aporta BTI</h3>
+      <ResponsiveTable
+        caption="Hoy en Boadilla y qué aporta BTI"
+        cols={[
+          { key: 'elemento', label: 'Elemento', strong: true },
+          { key: 'hoy', label: 'Hoy en Boadilla' },
+          { key: 'bti', label: 'Qué aporta BTI', highlightCol: true },
+        ]}
+        rows={ECOSISTEMA.tabla}
+      />
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-2xl bg-brand-900 text-white print-block">
+          <img src="/assets/cluster-cuantico.webp" width="1200" height="896" loading="lazy" decoding="async"
+            alt="Representación abstracta del clúster de computación cuántica: retícula de nodos interconectados"
+            className="h-44 w-full object-cover" />
+          <div className="p-6">
+            <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-brand-900">DEEP TECH</span>
+            <h3 className="mt-3 font-display text-lg font-bold text-white">{ECOSISTEMA.track.t}</h3>
+            <p className="mt-2 text-sm text-brand-100">{ECOSISTEMA.track.d}</p>
+          </div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 print-block">
+          <h3 className="font-display text-lg font-bold text-brand-800">{ECOSISTEMA.complementario.t}</h3>
+          <ul className="mt-3 space-y-2.5">
+            {ECOSISTEMA.complementario.items.map((it) => (
+              <li key={it.p} className="rounded-xl bg-slate-50 p-3 text-sm">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="font-semibold text-brand-800">{it.p}</span>
+                  <span className="text-xs text-slate-500">{it.o}</span>
+                </div>
+                <p className="mt-0.5 text-slate-600">{it.d}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 border-t border-slate-100 pt-3">
+            <p className="text-sm font-semibold text-brand-800">{ECOSISTEMA.complementario.notaTitulo}</p>
+            <p className="mt-1 text-sm text-slate-600">{ECOSISTEMA.complementario.nota}</p>
+          </div>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+/* 04 · EVIDENCIA */
+export function Evidencia() {
+  return (
+    <Section id="evidencia" alt>
+      <Heading num="07" icon={BarChart3} eyebrow="Investigación y validación" title="La propuesta, respaldada con evidencia"
+        sub="No es un folleto: cada afirmación clave va con su dato y su fuente." />
+
+      <h3 className="mb-4 text-xl font-bold">{MEJORES.t}</h3>
+      <div className="grid gap-4 lg:grid-cols-3">
+        {MEJORES.items.map((m, i) => (
+          <Reveal key={m.f} delay={i * 70} className="card p-5">
+            <h4 className="font-display font-semibold text-brand-800">{m.f}</h4>
+            <p className="mt-2 text-sm text-slate-600">{m.d}</p>
+          </Reveal>
+        ))}
+      </div>
+
+      <h3 className="mb-4 mt-12 text-xl font-bold">Benchmark de incubadoras municipales</h3>
+      <ResponsiveTable
+        caption="Benchmark de incubadoras municipales"
+        cols={[
+          { key: 'caso', label: 'Caso', strong: true },
+          { key: 'poblacion', label: 'Población', align: 'right' },
+          { key: 'financiacion', label: 'Financiación anual' },
+          { key: 'modelo', label: 'Modelo de gestión' },
+          { key: 'resultados', label: 'Resultados clave' },
+        ]}
+        rows={BENCHMARK}
+        rowHighlight={(r) => r.highlight}
+      />
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="card flex flex-col items-center justify-center bg-brand-900 p-6 text-center text-white">
+          <div className="font-display text-5xl font-extrabold text-amber-300">90 %</div>
+          <div className="mt-1 text-sm text-brand-100">Supervivencia a 3 años · CIEM Zaragoza</div>
+        </div>
+        <div className="card flex flex-col items-center justify-center p-6 text-center">
+          <div className="font-display text-5xl font-extrabold text-slate-500">7,7 %</div>
+          <div className="mt-1 text-sm text-slate-600">Media española a 3 años</div>
+        </div>
+        <div className="card flex flex-col items-center justify-center p-6 text-center">
+          <div className="font-display text-5xl font-extrabold text-brand-700">33 %</div>
+          <div className="mt-1 text-sm text-slate-600">De las empresas de CIEM con patente</div>
+        </div>
+      </div>
+      <div className="marquee no-print mt-8 -mx-5 py-2">
+        <div className="marquee-track text-sm font-semibold text-slate-600">
+          {[0, 1].map((k) => BENCHMARK_MARQUEE.map((r) => (
+            <span key={k + r} className="inline-flex items-center gap-2.5"><span className="h-1.5 w-1.5 rounded-full bg-brand-300" />{r}</span>
+          )))}
+        </div>
+      </div>
+
+      <h3 className="mb-2 mt-12 text-xl font-bold">{BENCH_COSTE.t}</h3>
+      <p className="mb-4 max-w-2xl text-slate-600">{BENCH_COSTE.intro}</p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {BENCH_COSTE.barras.map((b, i) => (
+          <Reveal key={b.caso} delay={i * 60} className={`card p-5 ${b.highlight ? 'bg-brand-900 text-white ring-2 ring-amber-300' : ''}`}>
+            <div className={`font-display text-sm font-semibold ${b.highlight ? 'text-brand-100' : 'text-slate-600'}`}>{b.caso}</div>
+            <div className={`mt-1 font-display text-2xl font-extrabold ${b.highlight ? 'text-amber-300' : 'text-brand-700'}`}>{b.coste}</div>
+            <p className={`mt-1 text-xs ${b.highlight ? 'text-brand-200' : 'text-slate-600'}`}>{b.detalle}</p>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-3 text-[13px] italic text-slate-500">{BENCH_COSTE.nota}</p>
+
+      <h3 className="mb-2 mt-12 text-xl font-bold">{BTI_DISTINTO.t}</h3>
+      <p className="mb-4 text-slate-600">{BTI_DISTINTO.sub}</p>
+      <ResponsiveTable
+        caption="Brecha de mercado: incubadoras actuales vs BTI"
+        cols={[
+          { key: 'cap', label: 'Capacidad', strong: true },
+          { key: 'actuales', label: 'Incubadoras actuales', align: 'center' },
+          { key: 'bti', label: 'BTI', align: 'center', highlightCol: true },
+        ]}
+        rows={BTI_DISTINTO.filas}
+      />
+      <p className="mt-3 text-[13px] italic text-slate-500">{BTI_DISTINTO.nota}</p>
+
+      <h3 className="mb-4 mt-12 text-xl font-bold">Lecturas críticas</h3>
+      <div className="grid gap-4 lg:grid-cols-3">
+        {BENCHMARK_LECTURAS.map((l, i) => (
+          <Reveal key={l.t} delay={i * 70} className="card border-t-4 border-brand-600 p-5">
+            <h4 className="font-display font-semibold text-brand-800">{l.t}</h4>
+            <p className="mt-2 text-sm text-slate-600">{l.d}</p>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+/* 05 · EL PROGRAMA BTI */
+export function Programa() {
+  const print = useIsPrint()
+  const [openMod, setOpenMod] = useState(0)
+  return (
+    <Section id="programa">
+      <Heading num="08" icon={Route} eyebrow="El programa BTI" title={PAQUETE.t} sub={PAQUETE.sub} />
+
+      <div className="mb-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="card flex flex-col justify-center bg-brand-900 p-6 text-center text-white print-block">
+          <div className="eyebrow text-brand-200">Fee anual</div>
+          <div className="font-display text-5xl font-extrabold">{PAQUETE.fee}</div>
+          <p className="mt-3 text-xs leading-relaxed text-brand-200">{PAQUETE.meta}</p>
+        </div>
+        <div className="card p-6">
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {PAQUETE.incluye.map((s) => <li key={s} className="flex gap-2 text-sm text-slate-700"><span className="text-brand-600">✔</span>{s}</li>)}
+          </ul>
+          <div className="mt-4 border-t border-slate-100 pt-4">
+            <div className="eyebrow mb-2 text-slate-500">Servicios opcionales</div>
+            <div className="flex flex-wrap gap-2">{PAQUETE.opcionales.map((o) => <span key={o} className="chip">{o}</span>)}</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 className="mb-6 text-xl font-bold">Los 7 módulos del método BTI</h3>
+      <ol className="relative">
+        <span aria-hidden className="pointer-events-none absolute left-[21px] top-6 bottom-6 hidden w-0.5 rounded bg-gradient-to-b from-brand-300 via-brand-200 to-brand-100 sm:block" />
+        {METODO.map((mo, i) => {
+          const isOpen = print || openMod === i
+          return (
+            <Reveal as="li" key={mo.n} delay={i * 60} className="relative grid grid-cols-1 gap-x-5 pb-6 last:pb-0 sm:grid-cols-[44px_1fr] sm:items-start">
+              <span className="relative z-10 mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 font-display text-lg font-bold text-white shadow-card ring-4 ring-canvas sm:mb-0">{mo.n}</span>
+              <div className="card overflow-hidden print-block">
+                <button type="button" aria-expanded={isOpen} onClick={() => setOpenMod(isOpen ? -1 : i)}
+                  className="flex w-full items-center justify-between gap-3 p-5 text-left">
+                  <h4 className="font-display text-lg font-bold text-brand-800">{mo.t}</h4>
+                  <span className="no-print text-2xl leading-none text-brand-500" aria-hidden>{isOpen ? '–' : '+'}</span>
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-5 pt-0">
+                    <p className="text-sm leading-relaxed text-slate-600">{mo.o}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">{mo.ent.map((s) => <span key={s} className="chip">{s}</span>)}</div>
+                    <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
+                      <span className="rounded-full bg-brand-600 px-1.5 py-0.5 text-[10px] font-bold text-white">KPI</span>{mo.kpi}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          )
+        })}
+      </ol>
+
+      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="card p-6">
+          <h3 className="mb-4 text-lg font-bold">Embudo de selección</h3>
+          <Chart h={200}><FunnelChart data={EMBUDO} /></Chart>
+        </div>
+        <div className="card p-6">
+          <h3 className="mb-3 text-lg font-bold">Mix objetivo de la cohorte</h3>
+          <div className="flex flex-wrap gap-2">{COHORTE_MIX.map((c) => <span key={c} className="chip text-base">{c}</span>)}</div>
+          <p className="mt-4 text-sm text-slate-600">{COHORTE_NOTA}</p>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+/* Comparador por años: fee constante + lo que se ofrece + gastos por partida */
+function ComparadorAnos() {
+  const [y, setY] = useState(0)
+  const ev = EVOLUCION[y]
+  const max = Math.max(...GASTOS_PARTIDA.map((g) => eurNum(g.importe)))
+  const colors = Object.values(PARTIDA_COLOR)
+  return (
+    <div>
+      <div className="no-print mb-5 inline-flex rounded-full bg-slate-100 p-1">
+        {EVOLUCION.map((e, i) => (
+          <button key={e.anio} onClick={() => setY(i)}
+            className={`rounded-full px-5 py-2 text-sm font-semibold transition ${y === i ? 'bg-brand-600 text-white' : 'text-slate-600'}`}>{e.anio}</button>
+        ))}
+      </div>
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <div className="card flex flex-col bg-brand-900 p-6 text-white print-block">
+          <div className="eyebrow text-brand-200">{ev.anio} · fee municipal</div>
+          <div className="font-display text-5xl font-extrabold">{ev.fee}</div>
+          <div className="mt-1 text-sm text-brand-300">Constante los 3 años</div>
+          <div className="mt-5 border-t border-white/10 pt-4">
+            <div className="eyebrow text-brand-200">Lo que se ofrece</div>
+            <p className="mt-1 text-[15px] leading-relaxed text-brand-50">{ev.hito}</p>
+          </div>
+        </div>
+        <div className="card p-6 print-block">
+          <h3 className="mb-1 font-display text-base font-semibold text-brand-800">Gastos por partida del fee anual</h3>
+          <p className="mb-4 text-xs italic text-slate-500">Desglose orientativo; suma {GASTOS_TOTAL}. Igual cada anualidad.</p>
+          <div className="space-y-3">
+            {GASTOS_PARTIDA.map((g, i) => (
+              <div key={g.partida}>
+                <div className="mb-1 flex items-baseline justify-between text-sm">
+                  <span className="flex items-center gap-2 text-slate-700"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: colors[i % colors.length] }} />{g.partida}</span>
+                  <span className="tabular-nums font-semibold text-brand-800">{g.importe}</span>
+                </div>
+                <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-full rounded-full" style={{ width: `${(eurNum(g.importe) / max) * 100}%`, background: colors[i % colors.length] }} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 font-display font-bold text-brand-800">
+            <span>Total anual</span><span className="tabular-nums">{GASTOS_TOTAL}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* 06 · INVERSIÓN Y MODELO FINANCIERO */
+export function Inversion() {
+  return (
+    <Section id="inversion" alt>
+      <Heading num="10" icon={Landmark} eyebrow="Inversión y modelo financiero" title="Un presupuesto transparente y escalable"
+        sub="Fee municipal fijo de 140.000 € al año durante 3 años. Mismo importe cada anualidad; el impacto crece apalancando cofinanciación europea, no subiendo el fee." />
+
+      <ComparadorAnos />
+
+      <h3 className="mb-2 mt-12 text-xl font-bold">Trayectoria financiera a 3 años</h3>
+      <p className="mb-4 max-w-2xl text-slate-600">{TRAYECTORIA_NOTA}</p>
+      <div className="card p-6"><Chart h={300}><TrajectoryBars data={TRAYECTORIA} /></Chart></div>
+
+      <h3 className="mb-2 mt-12 text-xl font-bold">Vivero propio vs. BTI</h3>
+      <p className="mb-4 max-w-2xl text-slate-600">{VIVERO_NOTA}</p>
+      <ResponsiveTable
+        caption="Comparativa vivero municipal propio frente a BTI"
+        cols={[
+          { key: 'dim', label: '', strong: true },
+          { key: 'propio', label: 'Vivero propio' },
+          { key: 'bti', label: 'BTI', highlightCol: true },
+        ]}
+        rows={VIVERO}
+        rowHighlight={(r) => r.destacado}
+      />
+
+      <h3 className="mb-2 mt-12 text-xl font-bold">Calcula el coste para tu municipio</h3>
+      <p className="mb-4 max-w-2xl text-slate-600">El fee es fijo: cuanto mayor el municipio, menor el coste por habitante.</p>
+      <Calculator />
+
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <h3 className="font-display font-semibold text-brand-800">Modelo de contratación</h3>
+          <p className="mt-2 text-sm text-slate-600">{INVERSION.contratacion}</p>
+        </div>
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
+          <h3 className="font-display font-semibold text-amber-900">Cautela jurídica (no opcional)</h3>
+          <p className="mt-2 text-sm text-amber-900">{INVERSION.cautela}</p>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+/* 07 · PLAN 2026-2029 */
+export function Plan() {
+  return (
+    <Section id="plan">
+      <Heading num="11" icon={CalendarRange} eyebrow="Plan de ejecución" title="Una implantación pensada en legislaturas"
+        sub="Hitos por fase y umbrales de decisión que modificarían el rumbo." />
+      <div className="relative" data-tl>
+        <ol className="relative grid gap-6 md:grid-cols-4">
+          {PLAN.map((p, i) => (
+            <Reveal as="li" key={p.fase} delay={i * 120} className="relative">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-display text-sm font-bold text-white">{i + 1}</div>
+              <div className="card h-full p-5">
+                <div className="font-display text-xl font-extrabold text-brand-700">{p.fase}</div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-brand-500">{p.periodo} · {p.t}</div>
+                <p className="mt-2 text-sm text-slate-600">{p.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+      <h3 className="mb-4 mt-12 text-xl font-bold">Umbrales de decisión que modificarían el rumbo</h3>
+      <div className="grid items-stretch gap-4 md:grid-cols-2">
+        {PLAN_ALERTAS.map((a) => {
+          const alerta = a.tipo === 'Alerta'
+          const Icon = alerta ? AlertTriangle : CheckCircle2
+          return (
+            <div key={a.tipo} className={`flex h-full flex-col rounded-2xl border p-6 print-block ${alerta ? 'border-amber-300 bg-amber-50' : 'border-emerald-300 bg-emerald-50'}`}>
+              <div className="mb-2 flex items-center gap-2">
+                <Icon size={20} strokeWidth={2} aria-hidden className={alerta ? 'text-amber-600' : 'text-emerald-600'} />
+                <h4 className={`font-display text-lg font-bold ${alerta ? 'text-amber-900' : 'text-emerald-900'}`}>{a.tipo}</h4>
+              </div>
+              <p className={`text-sm leading-relaxed ${alerta ? 'text-amber-900' : 'text-emerald-900'}`}>{a.d}</p>
+            </div>
+          )
+        })}
+      </div>
+    </Section>
+  )
+}
+
+/* 08 · RÉDITO POLÍTICO */
+export function Prensa() {
+  return (
+    <Section id="prensa" alt>
+      <Heading num="12" icon={Newspaper} eyebrow="Rédito político" title="Qué dirá la prensa" sub={PRENSA_SUB} />
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {PRENSA.map((p, i) => (
+          <Reveal key={p.titular} delay={i * 70} className="card flex h-full flex-col border-t-4 border-brand-600 p-6">
+            <div className="eyebrow text-brand-500">{p.cat}</div>
+            <p className="mt-3 font-display text-lg font-bold leading-snug text-brand-800">«{p.titular}»</p>
+            <p className="mt-auto pt-4 text-xs italic text-slate-500">Titular ilustrativo</p>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+/* 09 · GOBERNANZA Y DIRECCIÓN */
+export function Gobernanza() {
+  const print = useIsPrint()
+  return (
+    <Section id="gobernanza">
+      <Heading num="13" icon={Scale} eyebrow="Gobernanza y dirección" title="¿Quién dirige esto?"
+        sub="El Ayuntamiento controla y supervisa; la operación se externaliza. Gobernanza de triple hélice, dashboard auditable y rendición de cuentas trimestral." />
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="card p-6">
+          <h3 className="mb-3 rounded-xl bg-brand-800 px-4 py-3 text-center font-display text-base font-semibold text-white">Comité Estratégico de triple hélice</h3>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {GOBERNANZA.comite.map((c) => <div key={c} className="rounded-lg bg-brand-50 px-3 py-3 text-center text-xs font-medium text-brand-700">{c}</div>)}
+          </div>
+          <p className="mt-3 text-sm text-slate-600">{GOBERNANZA.comiteNota}</p>
+        </div>
+        <div className="grid gap-4">
+          {GOBERNANZA.controles.map((c, i) => (
+            <Reveal key={c.t} delay={i * 60} className="card p-5">
+              <h4 className="font-display font-semibold text-brand-800">{c.t}</h4>
+              <p className="mt-1 text-sm text-slate-600">{c.d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-8 card p-6 print-block">
+        <h3 className="mb-4 text-lg font-bold text-brand-800">{GOBERNANZA_ORG.t}</h3>
+        <div className="mb-3 rounded-xl bg-brand-800 px-4 py-3 text-center font-display font-semibold text-white">{GOBERNANZA_ORG.comite}</div>
+        <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {GOBERNANZA_ORG.ramas.map((r) => <div key={r} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-center text-xs font-medium text-brand-700">{r}</div>)}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          {GOBERNANZA_ORG.features.map((f) => <span key={f} className="flex items-center gap-1.5 text-sm text-slate-600"><span className="text-brand-600">✔</span>{f}</span>)}
+        </div>
+      </div>
+
+      <figure className="mt-8 rounded-2xl border border-brand-200 bg-white p-6 shadow-card print-block sm:p-8">
+        <Quote size={28} strokeWidth={1.75} aria-hidden className="text-brand-300" />
+        <blockquote className="mt-2 font-display text-lg italic leading-relaxed text-brand-900 sm:text-xl">{GOBERNANZA.cemQuote}</blockquote>
+      </figure>
+
+      <h3 className="mb-4 mt-12 text-xl font-bold">Quién dirige BTI</h3>
+      <div className="dir-flow card grid gap-6 p-6 sm:grid-cols-[auto_1fr] sm:p-8">
+        <div className="flex flex-col items-center">
+          <img src={DIRECTOR.foto} width="560" height="655" loading="lazy" decoding="async" alt={DIRECTOR.fotoAlt}
+            className="h-40 w-36 rounded-2xl object-cover object-top shadow-card" />
+        </div>
+        <div>
+          <h4 className="font-display text-lg font-bold text-brand-800">{DIRECTOR.titular}</h4>
+          <p className="mt-1 font-display italic text-brand-600">{DIRECTOR.claim}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{DIRECTOR.intro}</p>
+          <div className="mt-4 space-y-4">
+            {DIRECTOR.bioLargo.map((b) => (
+              <div key={b.fase} className="print-block">
+                <div className="eyebrow text-brand-700">{b.fase} · {b.t}</div>
+                <p className="mt-1 text-[15px] leading-relaxed text-slate-600">{b.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 border-t border-slate-100 pt-3 text-[12px] leading-relaxed text-slate-500">
+            <strong className="text-brand-700">Trayectoria verificable:</strong> {DIRECTOR.trayectoria}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-8 rounded-2xl bg-brand-900 p-8 text-white print-block">
+        <h3 className="font-display text-xl font-bold text-white">{GOBERNANZA.cuadro.title}</h3>
+        <p className="mt-2 max-w-2xl text-sm text-brand-100">{GOBERNANZA.cuadro.desc}</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {GOBERNANZA.cuadro.stats.map((s) => (
+            <div key={s.l} className="rounded-2xl bg-white/[0.06] p-5 text-center">
+              <div className="font-display text-4xl font-extrabold text-amber-300">{s.v}</div>
+              <div className="mt-1 text-sm text-brand-100">{s.l}</div>
+            </div>
+          ))}
+        </div>
+        <a href="/dashboard" className="btn-primary no-print mt-6 inline-flex bg-brand-600 hover:bg-brand-500 active:scale-[0.98]">{GOBERNANZA.cuadro.cta} →</a>
+      </div>
+    </Section>
+  )
+}
+
+/* 10 · CUADRO DE MANDO · KPIS */
+export function CuadroKpis() {
+  return (
+    <Section id="kpis" alt>
+      <Heading num="14" icon={Gauge} eyebrow="Cuadro de mando · KPIs" title="Cómo se mide y se justifica el gasto público"
+        sub="Indicadores económicos y políticos/institucionales, con rendición trimestral al Ayuntamiento." />
+      <h3 className="mb-3 text-xl font-bold">KPIs económicos (metas acumuladas)</h3>
+      <ResponsiveTable
+        caption="KPIs económicos · Año 1 / 2 / 3"
+        cols={[
+          { key: 'k', label: 'Indicador' },
+          { key: 'a1', label: 'Año 1', align: 'right' },
+          { key: 'a2', label: 'Año 2', align: 'right' },
+          { key: 'a3', label: 'Año 3', align: 'right', highlightCol: true },
+        ]}
+        rows={KPIS}
+      />
+      <div className="mt-4 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-900 print-block">{KPIS_NOTA}</div>
+
+      <h3 className="mb-3 mt-12 text-xl font-bold">KPIs políticos e institucionales</h3>
+      <ResponsiveTable
+        caption="KPIs políticos e institucionales · Año 1 / 2 / 3"
+        cols={[
+          { key: 'k', label: 'Indicador' },
+          { key: 'a1', label: 'Año 1', align: 'right' },
+          { key: 'a2', label: 'Año 2', align: 'right' },
+          { key: 'a3', label: 'Año 3', align: 'right', highlightCol: true },
+        ]}
+        rows={KPIS_POLITICOS}
+      />
+
+      <div className="mt-8 rounded-2xl bg-brand-900 p-8 text-center text-white print-block">
+        <span className="text-sm text-brand-200">Por cada euro de fee municipal</span>
+        <div className="my-2 font-display text-6xl font-extrabold text-amber-300">×{APALANCAMIENTO.multiplier}</div>
+        <span className="text-sm text-brand-200">objetivo de inversión movilizada por las startups ({APALANCAMIENTO.movilizadaTotal})</span>
+      </div>
+
+      <h3 className="mb-3 mt-12 text-xl font-bold">Validación frente a casos reales</h3>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {KPIS_VALIDACION.map((v) => <li key={v} className="flex gap-2 text-sm text-slate-700"><span className="text-brand-600">✔</span>{v}</li>)}
+      </ul>
+    </Section>
+  )
+}
+
+/* 11 · GESTIÓN DE RIESGOS */
+export function Riesgos() {
+  const print = useIsPrint()
+  const [open, setOpen] = useState(0)
+  return (
+    <Section id="riesgos">
+      <Heading num="15" icon={ShieldAlert} eyebrow="Gestión de riesgos" title="Riesgos acotados a hitos verificables" sub={RIESGOS_SUB} />
+      <div className="mx-auto max-w-3xl space-y-3">
+        {RIESGOS.map((it, i) => {
+          const isOpen = true
+          return (
+            <div key={it.r} className="card overflow-hidden print-block">
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center gap-3 px-5 py-4 text-left">
+                <ImpactPill level={it.nivel} />
+                <span className="flex-1 font-display font-semibold text-brand-800">{it.r}</span>
+                <span className="no-print text-2xl leading-none text-brand-500" aria-hidden>{isOpen ? '–' : '+'}</span>
+              </button>
+              {isOpen && <div className="px-5 pb-5 pt-0 text-sm text-slate-600"><span className="font-semibold text-brand-700">Mitigación: </span>{it.m}</div>}
+            </div>
+          )
+        })}
+      </div>
+    </Section>
+  )
+}
+
+/* 12 · FAQ */
+export function Faq() {
+  const [q, setQ] = useState('')
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const items = FAQ.filter((f) => !q || norm(f.q + ' ' + f.a).includes(norm(q)))
+  return (
+    <Section id="faq" alt>
+      <Heading num="16" icon={HelpCircle} eyebrow="Preguntas frecuentes" title="Lo que un concejal se pregunta" />
+      <div className="no-print mb-5">
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)}
+          placeholder="Buscar en las preguntas…" aria-label="Buscar en las preguntas frecuentes"
+          className="w-full max-w-md rounded-full border border-slate-200 bg-white px-5 py-3 text-sm shadow-card outline-none focus:border-brand-400" />
+      </div>
+      {items.length
+        ? <Accordion openAll defaultOpen={0} items={items.map((f) => ({ title: f.q, content: <p>{f.a}</p> }))} />
+        : <p className="text-slate-500">No hay preguntas que coincidan con «{q}».</p>}
+    </Section>
+  )
+}
+
+/* (recuperado) EL COSTE DE NO ACTUAR */
+export function CosteNoActuar() {
+  const [fuga, posicion] = COSTE.cards
+  const cardCls = 'group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-6 sm:p-7 transition-colors hover:border-brand-400/40 print-block'
+  const badgeCls = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600/25 text-brand-300 ring-1 ring-brand-400/30'
+  const labelCls = 'text-[11px] font-semibold uppercase tracking-wider text-brand-300'
+  return (
+    <Section id="coste" dark>
+      <Heading num="01" icon={TrendingDown} eyebrow="El reto" title="El coste de no actuar" dark sub={COSTE.sub} />
+      <div className="grid items-stretch gap-5 md:grid-cols-2">
+        {/* Punto 1 · Fuga de talento → cifra destacada */}
+        <Reveal className={cardCls}>
+          <div className="flex items-center gap-3">
+            <span className={badgeCls}><TrendingDown size={22} strokeWidth={2} aria-hidden /></span>
+            <h3 className="font-display text-xl font-bold text-white">{fuga.t}</h3>
+          </div>
+          <div className="mt-6 flex items-baseline gap-3">
+            <span className="whitespace-nowrap font-display text-5xl font-extrabold leading-none text-white sm:text-6xl">{fuga.stat}</span>
+            <span className="text-sm leading-snug text-brand-200">{fuga.statLabel} <span className="whitespace-nowrap text-brand-300">({fuga.statSrc})</span></span>
+          </div>
+          <p className="mt-5 text-[15px] leading-relaxed text-brand-100">{fuga.d}</p>
+          <p className="mt-auto pt-5 text-[13px] text-brand-200/90">
+            <span className="mt-4 block border-t border-white/10 pt-3">{fuga.foot}</span>
+          </p>
+        </Reveal>
+
+        {/* Punto 2 · Sin posicionamiento → referencias + activos */}
+        <Reveal delay={90} className={cardCls}>
+          <div className="flex items-center gap-3">
+            <span className={badgeCls}><Building2 size={22} strokeWidth={2} aria-hidden /></span>
+            <h3 className="font-display text-xl font-bold text-white">{posicion.t}</h3>
+          </div>
+          <div className="mt-6">
+            <div className={labelCls}>Referencias que ya lo hacen</div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {posicion.refs.map((r) => (
+                <span key={r} className="rounded-lg bg-white/10 px-3 py-1 text-sm font-semibold text-white ring-1 ring-white/10">{r}</span>
+              ))}
+            </div>
+          </div>
+          <p className="mt-5 text-[15px] leading-relaxed text-brand-100">{posicion.d}</p>
+          <div className="mt-5">
+            <div className={labelCls}>Activos infrautilizados de Boadilla</div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {posicion.assets.map((a) => (
+                <span key={a} className="rounded-full bg-brand-600/20 px-3 py-1 text-[13px] text-brand-100 ring-1 ring-brand-400/25">{a}</span>
+              ))}
+            </div>
+          </div>
+          <p className="mt-auto pt-5 text-[13px] text-brand-200/90">
+            <span className="mt-4 block border-t border-white/10 pt-3">{posicion.foot}</span>
+          </p>
+        </Reveal>
+      </div>
+    </Section>
+  )
+}
+
+/* (recuperado) TESIS */
+export function Tesis() {
+  return (
+    <Section id="tesis" alt>
+      <Heading num="02" icon={Target} eyebrow="Tesis" title={TESIS.claim} sub={TESIS.body} />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {TESIS.mensajes.map((m, i) => (
+          <Reveal key={m.t} delay={i * 70} className="card p-5">
+            <div className="font-display text-2xl font-extrabold text-brand-200">{String(i + 1).padStart(2, '0')}</div>
+            <h3 className="mt-1 font-display font-semibold text-brand-800">{m.t}</h3>
+            <p className="mt-2 text-sm text-slate-600">{m.d}</p>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+/* (recuperado) QUÉ ES BTI (+ verticales + proceso) */
+export function QueEsBti() {
+  return (
+    <Section id="que-es" alt>
+      <Heading num="05" icon={Building2} eyebrow="Qué es BTI" title="La infraestructura de conversión que falta" sub={QUE_ES.def} />
+      <div className="grid gap-8 lg:grid-cols-[1.45fr_1fr]">
+        <div>
+          <h3 className="mb-4 text-xl font-bold">Qué conecta BTI</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {QUE_ES.conecta.map((c, i) => (
+              <Reveal key={c.t} delay={i * 50} className={`card p-5 ${c.star ? 'ring-2 ring-amber-300 bg-gradient-to-br from-white to-amber-50' : ''}`}>
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="font-display font-semibold text-brand-800">{c.t}</h4>
+                  {c.star && <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-brand-900">ACTIVO ÚNICO</span>}
+                </div>
+                <p className="mt-2 text-sm text-slate-600">{c.d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+        <div className="flex min-h-[14rem] items-center justify-center rounded-2xl bg-brand-900 p-8 print-block lg:min-h-full">
+          <Logo variant="light" className="scale-[1.7]" />
+        </div>
+      </div>
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="rounded-2xl bg-brand-900 p-6 text-white print-block">
+          <h4 className="font-display text-lg font-bold text-white">El modelo, en una frase</h4>
+          <p className="mt-2 text-brand-100">{QUE_ES.modelo}</p>
+        </div>
+        <div className="rounded-2xl border border-brand-200 bg-brand-50 p-6 print-block">
+          <h4 className="font-display text-lg font-bold text-brand-900">{QUE_ES.verticales.t}</h4>
+          <p className="mt-2 text-slate-700">{QUE_ES.verticales.d}</p>
+          <p className="mt-4 text-sm font-semibold text-brand-800">{ECOSISTEMA.complementario.t}</p>
+          <ul className="mt-2 space-y-2">
+            {ECOSISTEMA.complementario.items.map((it) => (
+              <li key={it.p} className="text-sm">
+                <span className="font-semibold text-brand-800">{it.p}</span> <span className="text-slate-600">· {it.o}</span>
+                <span className="block text-slate-600">{it.d}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm font-semibold text-brand-800">{ECOSISTEMA.complementario.notaTitulo}</p>
+          <p className="mt-1 text-sm text-slate-600">{ECOSISTEMA.complementario.nota}</p>
+        </div>
+      </div>
+      <h3 className="mb-6 mt-12 text-xl font-bold">Cómo funciona: el itinerario, paso a paso</h3>
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {PROCESO.map((p, i) => (
+          <Reveal as="li" key={p.n} delay={i * 80} className="relative flex flex-col items-center rounded-2xl bg-brand-50 p-5 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 font-display text-lg font-bold text-white">{p.n}</span>
+            <h4 className="mt-3 font-display font-semibold text-brand-800">{p.t}</h4>
+            <p className="mt-1 text-sm text-slate-600">{p.d}</p>
+            {i < PROCESO.length - 1 && <span aria-hidden className="absolute -right-2 top-1/2 hidden -translate-y-1/2 text-2xl font-bold text-brand-300 lg:block">→</span>}
+          </Reveal>
+        ))}
+      </ol>
+    </Section>
+  )
+}
+
+/* (recuperado) MODELO DE FINANCIACIÓN · dos fuentes */
+export function Financiacion() {
+  return (
+    <Section id="financiacion">
+      <Heading num="09" icon={Wallet} eyebrow="Modelo de financiación" title="Dos fuentes de financiación para distinto fin" sub={FINANCIACION.intro} />
+      <div className="grid gap-6 lg:grid-cols-2">
+        {FINANCIACION.fuentes.map((f, i) => (
+          <Reveal key={f.n} delay={i * 80} className={`card flex h-full flex-col p-6 ${i === 0 ? 'border-2 border-brand-200' : ''}`}>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-display text-lg font-bold text-white">{f.n}</span>
+            <h3 className="mt-3 font-display text-xl font-bold text-brand-800">{f.t}</h3>
+            <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate-600">{f.d}</p>
+            <span className="mt-4 inline-block self-start rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">{f.tag}</span>
+          </Reveal>
+        ))}
+      </div>
+      <div className="mt-6 rounded-2xl border border-brand-200 bg-brand-50 p-5 font-display font-semibold text-brand-900 print-block">{FINANCIACION.clave}</div>
+    </Section>
+  )
+}
+
+/* CTA · DECISIÓN */
+export function Cierre() {
+  return (
+    <section id="cta" className="bg-brand-900 py-20 text-white">
+      <div className="container-c">
+        <Heading icon={Flag} eyebrow="Decisión requerida" title="Una decisión de bajo coste y alto retorno" dark center sub={CIERRE.sub} />
+        <div className="mx-auto max-w-2xl">
+          <ol className="space-y-3">
+            {CIERRE.acuerdos.map((a, i) => (
+              <li key={i} className="flex gap-3 rounded-2xl bg-white/[0.07] p-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold">{i + 1}</span>
+                <span className="text-brand-50">{a}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={CALCOM} target="_blank" rel="noopener" onClick={() => track('agendar', { from: 'cierre' })} className="btn-primary bg-brand-600 hover:bg-brand-500">Solicitar reunión con el equipo</a>
+            <a href={PDF_PATH} target="_blank" rel="noopener" onClick={() => track('descarga-dosier', { from: 'cierre' })} className="btn-ghost">Descargar la memoria (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
