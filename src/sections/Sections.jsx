@@ -21,7 +21,7 @@ import {
   TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
   Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
   Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom, ArrowDown,
-  Rocket, Briefcase, Handshake,
+  Rocket, Briefcase, Handshake, BadgeEuro, MapPin,
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
@@ -122,45 +122,62 @@ export function ImpactoEsperado() {
 }
 
 /* 02 · RETORNO PARA EL AYUNTAMIENTO */
+const RET_ICONS = [Rocket, Briefcase, BadgeEuro, MapPin]
+
 export function Retorno() {
-  const max = Math.max(...EFECTO_MULT.bars.map((x) => x.valor))
+  const E = EFECTO_MULT
+  const max = E.axisMax || Math.max(...E.bars.map((x) => x.valor))
   return (
     <Section id="retorno">
-      <div className="rounded-3xl bg-brand-900 px-6 py-12 text-white shadow-card sm:px-10 sm:py-14 lg:px-16">
-        <Heading num="04" icon={Coins} eyebrow="Retorno para el Ayuntamiento" title={RETORNO.claim} dark sub={RETORNO.intro} />
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Efecto multiplicador */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 print-block">
-            <h3 className="font-display font-semibold text-white">{EFECTO_MULT.titulo}</h3>
-            <p className="mt-1 text-xs text-brand-200">{EFECTO_MULT.sub}</p>
-            <div className="mt-5 space-y-4">
-              {EFECTO_MULT.bars.map((bar) => (
-                <div key={bar.name}>
-                  <div className="mb-1 flex items-baseline justify-between text-sm">
-                    <span className="text-brand-100">{bar.name}</span>
-                    <span className="tabular-nums font-semibold text-white">{bar.valor.toLocaleString('es-ES')} k€</span>
-                  </div>
-                  <div className="h-3 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full rounded-full" style={{ width: `${(bar.valor / max) * 100}%`, background: bar.color }} />
-                  </div>
+      <Heading num="04" icon={Coins} eyebrow="Retorno para el Ayuntamiento" title={RETORNO.claim} sub={RETORNO.intro} />
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+        {/* Izq · gráfico de barras (efecto multiplicador) */}
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-16px_rgba(13,77,140,0.22)] sm:p-7 print-block">
+          <h3 className="font-display text-lg font-bold text-slate-900">{E.titulo}</h3>
+          <p className="mt-1 text-sm text-slate-600">{E.sub}</p>
+          <div className="mt-6 space-y-5">
+            {E.bars.map((bar) => (
+              <div key={bar.name}>
+                <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[13px]">
+                  <span className="font-medium text-slate-700">{bar.name}</span>
+                  <span className="font-display font-bold tabular-nums text-slate-900">{bar.valor.toLocaleString('es-ES')} k€</span>
                 </div>
-              ))}
-            </div>
-          </div>
-          {/* Tarjetas de retorno */}
-          <div className="grid gap-3 sm:grid-cols-2">
-            {RETORNO.cards.map((c, i) => (
-              <Reveal key={c.t} delay={i * 60} className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
-                <h3 className="font-display font-semibold text-white">{c.t}</h3>
-                <p className="mt-1.5 text-sm text-brand-100">{c.d}</p>
-              </Reveal>
+                <div className="h-3.5 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-full rounded-full" style={{ width: `${Math.min(100, (bar.valor / max) * 100)}%`, background: bar.color }} />
+                </div>
+              </div>
             ))}
           </div>
+          <div className="mt-3 flex justify-between text-[11px] tabular-nums text-slate-400">
+            {(E.ticks || []).map((t) => <span key={t}>{t} k€</span>)}
+          </div>
         </div>
-        {/* Botón/banner inferior */}
-        <div className="mt-8 rounded-2xl bg-brand-700 px-6 py-5 text-center font-display text-lg font-semibold text-white print-block">
-          {EFECTO_MULT.banner}
+        {/* Der · 4 bullets con icono profesional */}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          {RETORNO.cards.map((c, i) => {
+            const Ic = RET_ICONS[i] || Target
+            return (
+              <Reveal key={c.t} delay={i * 60} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-[0_10px_28px_-16px_rgba(13,77,140,0.3)]">
+                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={20} strokeWidth={2} /></span>
+                <div>
+                  <h3 className="font-display font-bold text-slate-900">{c.t}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.d}</p>
+                </div>
+              </Reveal>
+            )
+          })}
         </div>
+      </div>
+      {/* Cinta azul a todo el ancho */}
+      <div className="mt-6 rounded-2xl bg-brand-700 px-6 py-5 text-center font-display text-lg font-semibold text-white shadow-card print-block">{E.banner}</div>
+      {/* Card oscura · multiplicador */}
+      <div className="mt-6 overflow-hidden rounded-3xl bg-brand-900 px-6 py-10 text-center text-white shadow-card print-block">
+        <p className="text-sm text-brand-200">Por cada euro municipal invertido</p>
+        <Counter value={10} prefix="×" aria-label="multiplicador por diez" className="mt-1 block font-display text-6xl font-extrabold leading-none text-white sm:text-7xl" />
+        <div className="mx-auto mt-5 h-3 max-w-md overflow-hidden rounded-full bg-white/10">
+          <div className="h-full rounded-full bg-amber-400" style={{ width: '100%' }} />
+        </div>
+        <p className="mt-3 text-sm text-brand-200">se moviliza en inversión privada y fondos captados</p>
       </div>
     </Section>
   )

@@ -280,14 +280,16 @@ export const APALANCAMIENTO = {
 
 // Gráfico «efecto multiplicador» (barras horizontales, k€ a 3 años)
 export const EFECTO_MULT = {
-  titulo: 'Efecto multiplicador: 1 € → ×10',
+  titulo: 'Efecto multiplicador: 1 € → 5–10 €',
   sub: 'Inversión municipal frente a capital y fondos movilizados en 3 años (k€).',
+  axisMax: 2400,
+  ticks: [0, 600, 1200, 1800, 2400],
   bars: [
-    { name: 'Aportación municipal', valor: 420, color: '#FBBF24' },
-    { name: 'Inversión privada captada', valor: 4200, color: '#80A3E5' },
-    { name: 'Fondos públicos captados', valor: 1300, color: '#4B75C4' },
+    { name: 'Aportación municipal', valor: 420, color: '#0A3D70' },
+    { name: 'Inversión privada captada', valor: 2300, color: '#FBBF24' },
+    { name: 'Fondos públicos apalancados', valor: 900, color: '#80A3E5' },
   ],
-  banner: 'Objetivo: multiplicar por ×10 la inversión pública municipal.',
+  banner: 'Objetivo: multiplicar por 5–10 la inversión pública municipal.',
 }
 
 // ── 10 · PLAN DE EJECUCIÓN (§10) ────────────────────────────────────────────
@@ -531,11 +533,11 @@ export const ECOSISTEMA = {
 
 // ── RETORNO PARA EL AYUNTAMIENTO (apalancamiento, sin equity) ────────────────
 export const RETORNO = {
-  claim: 'No es un gasto: es inversión que se apalanca',
-  intro: 'El fee municipal fijo actúa como palanca para movilizar inversión privada y cofinanciación pública. Sin equity: el retorno para el municipio es empleo, base fiscal e inversión anclada en Boadilla.',
+  claim: 'No es un gasto: es capital semilla',
+  intro: 'Cada 140.000 € de aportación municipal actúan como palanca para movilizar inversión privada y fondos públicos.',
   cards: [
     { t: 'Atracción de startups', d: 'Nuevas empresas tecnológicas que se instalan y crecen en el municipio.' },
-    { t: 'Empleo de alta cualificación', d: 'Puestos de valor añadido en deep-tech, IA y las verticales del hub.' },
+    { t: 'Empleo de alta cualificación', d: 'Puestos de valor añadido en logística, IA, eHealth y sostenibilidad.' },
     { t: 'Captación CDTI / ENISA / UE', d: 'Las empresas incubadas acceden a financiación pública nacional y europea.' },
     { t: 'Posicionamiento de Boadilla', d: 'El municipio se posiciona como referente tecnológico del noroeste de Madrid.' },
   ],
