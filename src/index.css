@@ -105,10 +105,12 @@
   tr { break-inside: avoid; }
   .chart-box { height: auto !important; }
   .dossier-content { width: 100%; }
-  /* Rejillas multi-columna → una sola columna en papel: ninguna fila se parte
-     entre páginas y cada bloque queda protegido contra cortes internos. */
-  .dossier-content [class*="grid-cols"] { display: block !important; }
-  .dossier-content [class*="grid-cols"] > * { break-inside: avoid; margin-bottom: 14px; }
+  /* Densidad de papel: escala texto y espaciado (Tailwind usa rem) y recorta el
+     padding vertical de sección, manteniendo la garantía de no-corte. */
+  html { font-size: 14.5px; }
+  .dossier-content > section { padding-top: 1.4rem !important; padding-bottom: 1.4rem !important; }
+  /* Rejillas multicolumna densas; cada tarjeta protegida (no se parte entre páginas). */
+  .dossier-content [class*="grid-cols"] > * { break-inside: avoid; }
   /* Forzar tabla de escritorio (papel) y ocultar las cards móviles, que se solapan en A4 */
   .rt-desktop { display: block !important; }
   .rt-cards { display: none !important; }
@@ -119,5 +121,5 @@
 .print-doc .eyebrow, .print-doc .sec-num { letter-spacing: normal !important; }
 .print-doc .dossier-content > section { break-before: page; }
 .print-doc .card, .print-doc table, .print-doc .chart-box, .print-doc details { break-inside: avoid; }
-.print-doc .dossier-content [class*="grid-cols"] { display: block !important; }
-.print-doc .dossier-content [class*="grid-cols"] > * { break-inside: avoid; margin-bottom: 14px; }
+.print-doc .dossier-content > section { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+.print-doc .dossier-content [class*="grid-cols"] > * { break-inside: avoid; }
