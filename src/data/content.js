@@ -139,7 +139,7 @@ export const QUE_ES = {
     { t: 'Empresas tractoras', d: 'Ciudad Grupo Santander: corporate venturing y pilotos.' },
     { t: 'Redes de inversión', d: 'CDTI, ENISA, business angels y venture capital.' },
   ],
-  modelo: 'El Ayuntamiento contrata a un operador experto y lo remunera con un fee de gestión (fijo + variable por KPIs). El operador no toma equity. Es el modelo de CIEM Zaragoza, Las Rozas Innova y Promálaga.',
+  modelo: 'El Ayuntamiento contrata a un operador experto y lo remunera con un fee de gestión (fijo + variable por KPIs).',
   verticales: {
     t: 'Las verticales del programa',
     d: 'BTI es un hub tecnológico generalista que impulsa startups y proyectos innovadores en sectores con alto potencial de crecimiento, aprovechando los activos estratégicos de Boadilla del Monte.',
@@ -540,7 +540,7 @@ export const ECOSISTEMA = {
 
 // ── RETORNO PARA EL AYUNTAMIENTO (apalancamiento, sin equity) ────────────────
 export const RETORNO = {
-  claim: 'No es un gasto: es capital semilla',
+  claim: 'No es un gasto: es una inversión',
   intro: 'Cada 140.000 € de aportación municipal actúan como palanca para movilizar inversión privada y fondos públicos.',
   cards: [
     { t: 'Atracción de startups', d: 'Nuevas empresas tecnológicas que se instalan y crecen en el municipio.' },
@@ -622,15 +622,6 @@ export const IMPACTO_ESPERADO = {
     { ind: 'Eventos de innovación', a1: '4', a2: '8', a3: '12' },
   ],
   tablaNota: 'Indicadores reportados en el dashboard municipal con rendición de cuentas trimestral.',
-  multiplier: {
-    t: 'No es un gasto: es capital semilla',
-    sub: 'Cada € municipal actúa como palanca para movilizar inversión privada y fondos públicos (objetivo 1 → 5–10).',
-    bars: [
-      { label: 'Aportación municipal', value: '420 k€', n: 420 },
-      { label: 'Inversión movilizada por startups', value: '2,5 M€', n: 2500, hero: true },
-      { label: 'Cofinanciación captada para el Ayuntamiento', value: '0,8 M€', n: 800 },
-    ],
-  },
   closing: 'BTI ofrece al Ayuntamiento un cuadro de mandos claro: startups, empleo, inversión e innovación reportados de forma trimestral y alineados con los objetivos del municipio.',
 }
 

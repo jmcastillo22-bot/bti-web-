@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from '../components/Logo'
-import { CosteNoActuar, ImpactoEsperado, Retorno, QueEsBti, Ecosistema, Evidencia, Programa, Financiacion, Inversion, Plan, Prensa, Gobernanza, CuadroKpis, Riesgos, Faq, Cierre } from '../sections/Sections'
+import { CosteNoActuar, ImpactoEsperado, Retorno, QueEsBti, Evidencia, Programa, Financiacion, Inversion, Plan, Prensa, Gobernanza, CuadroKpis, Riesgos, Faq, Cierre } from '../sections/Sections'
 import { CALCOM, BRAND, INVERSION } from '../data/content'
 
 // Modo presentación: secciones clave como diapositivas navegables con el teclado.
@@ -20,12 +20,11 @@ const SLIDES = [
   ) },
   { t: 'El coste de no actuar', dark: false, render: () => <CosteNoActuar /> },
   { t: 'Impacto esperado', dark: false, render: () => <ImpactoEsperado /> },
-  { t: 'Retorno para el Ayuntamiento', dark: false, render: () => <Retorno /> },
   { t: 'Qué es BTI', dark: false, render: () => <QueEsBti /> },
-  { t: 'El ecosistema de Boadilla', dark: false, render: () => <Ecosistema /> },
   { t: 'Evidencia', dark: false, render: () => <Evidencia /> },
   { t: 'El programa BTI', dark: false, render: () => <Programa /> },
   { t: 'Modelo de financiación', dark: false, render: () => <Financiacion /> },
+  { t: 'Retorno para el Ayuntamiento', dark: false, render: () => <Retorno /> },
   { t: 'Inversión', dark: false, render: () => <Inversion /> },
   { t: 'Plan 2026-2029', dark: false, render: () => <Plan /> },
   { t: 'Qué dirá la prensa', dark: false, render: () => <Prensa /> },

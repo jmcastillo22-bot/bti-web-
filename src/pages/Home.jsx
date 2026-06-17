@@ -3,7 +3,7 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import Hero from '../sections/Hero'
 import {
-  CosteNoActuar, ImpactoEsperado, Retorno, QueEsBti, Ecosistema, Evidencia,
+  CosteNoActuar, ImpactoEsperado, Retorno, QueEsBti, Evidencia,
   Programa, Financiacion, Inversion, Plan, Prensa, Gobernanza, CuadroKpis, Riesgos, Faq, Cierre,
 } from '../sections/Sections'
 
@@ -34,12 +34,11 @@ export default function Home() {
           <>
             <CosteNoActuar />
             <ImpactoEsperado />
-            <Retorno />
             <QueEsBti />
-            <Ecosistema />
             <Evidencia />
             <Programa />
             <Financiacion />
+            <Retorno />
             <Inversion />
             <Plan />
             <Prensa />

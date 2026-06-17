@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import Logo from '../components/Logo'
 import {
-  CosteNoActuar, ImpactoEsperado, Retorno, QueEsBti, Ecosistema, Evidencia,
+  CosteNoActuar, ImpactoEsperado, Retorno, QueEsBti, Evidencia,
   Programa, Financiacion, Inversion, Plan, Prensa, Gobernanza, CuadroKpis, Riesgos, Faq, Cierre,
 } from '../sections/Sections'
 import { HERO, BRAND, INVERSION } from '../data/content'
@@ -66,12 +66,11 @@ export default function Dosier() {
       <div className="dossier-content">
         <CosteNoActuar />
         <ImpactoEsperado />
-        <Retorno />
         <QueEsBti />
-        <Ecosistema />
         <Evidencia />
         <Programa />
         <Financiacion />
+        <Retorno />
         <Inversion />
         <Plan />
         <Prensa />
