@@ -597,11 +597,11 @@ export const BTI_DISTINTO = {
 export const IMPACTO_ESPERADO = {
   t: 'Lo que Boadilla podrá presentar públicamente',
   sub: 'Indicadores medibles y auditables, alineados con los objetivos municipales de empleo, innovación y desarrollo económico.',
-  destacados: [
-    { v: '18', l: 'Startups incubadas' },
-    { v: '50', l: 'Empleo cualificado' },
-    { v: '2,5 M€', l: 'Inversión movilizada' },
-    { v: '9', l: 'Convenios universidad-empresa' },
+  cards: [
+    { icon: 'Rocket', label: 'Startups incubadas', y: { a1: '6', a2: '12', a3: '18' } },
+    { icon: 'Briefcase', label: 'Empleo cualificado', y: { a1: '15', a2: '30', a3: '50' } },
+    { icon: 'TrendingUp', label: 'Inversión movilizada', y: { a1: '500.000 €', a2: '1,2 M€', a3: '2,5 M€' } },
+    { icon: 'Handshake', label: 'Convenios universidad-empresa', y: { a1: '3', a2: '6', a3: '9' } },
   ],
   destacadosNota: 'Metas acumuladas a Año 3 (objetivos evaluables, no garantías).',
   tabla: [
@@ -613,6 +613,16 @@ export const IMPACTO_ESPERADO = {
     { ind: 'Eventos de innovación', a1: '4', a2: '8', a3: '12' },
   ],
   tablaNota: 'Indicadores reportados en el dashboard municipal con rendición de cuentas trimestral.',
+  multiplier: {
+    t: 'No es un gasto: es capital semilla',
+    sub: 'Cada € municipal actúa como palanca para movilizar inversión privada y fondos públicos (objetivo 1 → 5–10).',
+    bars: [
+      { label: 'Aportación municipal', value: '420 k€', n: 420 },
+      { label: 'Inversión movilizada por startups', value: '2,5 M€', n: 2500, hero: true },
+      { label: 'Cofinanciación captada para el Ayuntamiento', value: '0,8 M€', n: 800 },
+    ],
+  },
+  closing: 'BTI ofrece al Ayuntamiento un cuadro de mandos claro: startups, empleo, inversión e innovación reportados de forma trimestral y alineados con los objetivos del municipio.',
 }
 
 // ── QUÉ HACEN LOS MEJORES (evidencia, refuerza el benchmark) ─────────────────

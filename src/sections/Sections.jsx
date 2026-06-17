@@ -21,6 +21,7 @@ import {
   TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
   Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
   Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom, ArrowDown,
+  Rocket, Briefcase, Handshake,
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
@@ -42,32 +43,80 @@ function Chart({ children, h }) {
 const eurNum = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0
 
 /* 01 · IMPACTO ESPERADO */
+const IMPACT_ICONS = { Rocket, Briefcase, TrendingUp, Handshake }
+
 export function ImpactoEsperado() {
+  const D = IMPACTO_ESPERADO
+  const [yr, setYr] = useState('a3')
+  const years = [['a1', 'Año 1'], ['a2', 'Año 2'], ['a3', 'Año 3']]
+  const yrLabel = { a1: 'Año 1', a2: 'Año 2', a3: 'Año 3' }[yr]
+  const maxBar = Math.max(...D.multiplier.bars.map((b) => b.n))
   return (
     <Section id="impacto" alt>
-      <Heading num="03" icon={TrendingUp} eyebrow="Impacto esperado" title={IMPACTO_ESPERADO.t} sub={IMPACTO_ESPERADO.sub} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {IMPACTO_ESPERADO.destacados.map((s, i) => (
-          <Reveal key={s.l} delay={i * 60} className="card p-5 text-center">
-            <div className="font-display text-4xl font-extrabold text-brand-700">{s.v}</div>
-            <div className="mt-1 text-sm text-slate-600">{s.l}</div>
-          </Reveal>
+      <Heading num="03" icon={TrendingUp} eyebrow="Impacto esperado" title={D.t} sub={D.sub} />
+      <p className="-mt-2 text-[13px] italic text-slate-500">{D.destacadosNota}</p>
+
+      {/* selector de años */}
+      <div className="mt-5 inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm" role="tablist" aria-label="Seleccionar año">
+        {years.map(([k, lbl]) => (
+          <button key={k} type="button" role="tab" aria-selected={yr === k} onClick={() => setYr(k)}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${yr === k ? 'bg-brand-600 text-white shadow' : 'text-slate-600 hover:text-brand-700'}`}>
+            {lbl}
+          </button>
         ))}
       </div>
-      <p className="mt-3 text-[13px] italic text-slate-500">{IMPACTO_ESPERADO.destacadosNota}</p>
+
+      {/* 4 KPI cards dinámicas */}
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {D.cards.map((c, i) => {
+          const Ic = IMPACT_ICONS[c.icon] || Target
+          return (
+            <Reveal key={c.label} delay={i * 60} className="relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-16px_rgba(13,77,140,0.25)]">
+              <span className="absolute right-3 top-3 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{yrLabel}</span>
+              <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={22} strokeWidth={2} /></span>
+              <div className="mt-4 font-display text-4xl font-extrabold tracking-tight text-brand-700">{c.y[yr]}</div>
+              <div className="mt-1 text-sm text-slate-600">{c.label}</div>
+            </Reveal>
+          )
+        })}
+      </div>
+
+      {/* mini-gráfico: efecto multiplicador */}
+      <Reveal className="mt-6 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-brand-50/60 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-16px_rgba(13,77,140,0.2)]">
+        <h3 className="font-display text-lg font-bold text-slate-900">{D.multiplier.t}</h3>
+        <p className="mt-1 max-w-2xl text-sm text-slate-600">{D.multiplier.sub}</p>
+        <div className="mt-5 space-y-3.5">
+          {D.multiplier.bars.map((b) => (
+            <div key={b.label}>
+              <div className="mb-1 flex items-baseline justify-between gap-3">
+                <span className="text-[13px] font-medium text-slate-700">{b.label}</span>
+                <span className="font-display text-sm font-bold tabular-nums text-brand-700">{b.value}</span>
+              </div>
+              <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                <div className={`h-full rounded-full ${b.hero ? 'bg-gradient-to-r from-brand-700 via-brand-600 to-brand-400' : 'bg-brand-300'}`} style={{ width: `${Math.max(6, Math.round((b.n / maxBar) * 100))}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* tabla con columna del año activo resaltada */}
       <div className="mt-6">
         <ResponsiveTable
           caption="Impacto esperado Año 1 / Año 2 / Año 3"
           cols={[
             { key: 'ind', label: 'Indicador', strong: true },
-            { key: 'a1', label: 'Año 1', align: 'right' },
-            { key: 'a2', label: 'Año 2', align: 'right' },
-            { key: 'a3', label: 'Año 3', align: 'right', highlightCol: true },
+            { key: 'a1', label: 'Año 1', align: 'right', highlightCol: yr === 'a1' },
+            { key: 'a2', label: 'Año 2', align: 'right', highlightCol: yr === 'a2' },
+            { key: 'a3', label: 'Año 3', align: 'right', highlightCol: yr === 'a3' },
           ]}
-          rows={IMPACTO_ESPERADO.tabla}
+          rows={D.tabla}
         />
-        <p className="mt-3 text-[13px] italic text-slate-500">{IMPACTO_ESPERADO.tablaNota}</p>
+        <p className="mt-3 text-[13px] italic text-slate-500">{D.tablaNota}</p>
       </div>
+
+      {/* cierre de sección */}
+      <p className="mt-8 border-t border-slate-200 pt-5 text-sm text-slate-500">{D.closing}</p>
     </Section>
   )
 }
