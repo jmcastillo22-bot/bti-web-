@@ -688,7 +688,7 @@ export function Faq() {
 /* (recuperado) EL COSTE DE NO ACTUAR */
 export function CosteNoActuar() {
   const [fuga, posicion] = COSTE.cards
-  const card = 'group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(13,77,140,0.22)] transition-shadow duration-200 hover:shadow-[0_12px_32px_-12px_rgba(13,77,140,0.30)] sm:p-8 print-block'
+  const card = "group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(13,77,140,0.22)] transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_16px_40px_-14px_rgba(13,77,140,0.34)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-brand-600 before:via-brand-500 before:to-brand-300 before:content-[''] sm:p-8 print-block"
   const badge = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-200'
   const label = 'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600'
   const mono = (s) => s.split(/[\s(]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
@@ -738,9 +738,10 @@ export function CosteNoActuar() {
                 </div>
                 <ul className="mt-3 space-y-1">
                   {posicion.refs.map((r) => (
-                    <li key={r} className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-white">
-                      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-100 to-white text-[11px] font-extrabold text-brand-700 ring-1 ring-brand-200">{mono(r)}</span>
+                    <li key={r} className="group/row flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-brand-50">
+                      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-100 to-white text-[11px] font-extrabold text-brand-700 ring-1 ring-brand-200 transition-transform group-hover/row:scale-105">{mono(r)}</span>
                       <span className="text-[13px] font-semibold leading-tight text-slate-800">{r}</span>
+                      <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden className="ml-auto text-brand-400 opacity-0 transition-opacity group-hover/row:opacity-100" />
                     </li>
                   ))}
                 </ul>
@@ -752,8 +753,8 @@ export function CosteNoActuar() {
                   {posicion.assets.map((a) => {
                     const Ic = assetIcon[a] || Target
                     return (
-                      <li key={a} className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-white">
-                        <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={16} strokeWidth={2} /></span>
+                      <li key={a} className="group/row flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-brand-50">
+                        <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-200 transition-transform group-hover/row:scale-105"><Ic size={16} strokeWidth={2} /></span>
                         <span className="text-[13px] font-medium text-slate-700">{a}</span>
                       </li>
                     )
