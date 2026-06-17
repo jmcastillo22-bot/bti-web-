@@ -20,7 +20,7 @@ import { PARTIDA_COLOR } from '../lib/dataColors'
 import {
   TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
   Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
-  Target, TrendingDown, Building2, Wallet, ArrowUpRight,
+  Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom,
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
@@ -691,6 +691,8 @@ export function CosteNoActuar() {
   const card = 'group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(13,77,140,0.22)] transition-shadow duration-200 hover:shadow-[0_12px_32px_-12px_rgba(13,77,140,0.30)] sm:p-8 print-block'
   const badge = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-200'
   const label = 'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600'
+  const mono = (s) => s.split(/[\s(]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
+  const assetIcon = { Renta: Coins, Talento: Users, 'Tejido empresarial': Building2, 'Ciudad Grupo Santander': Landmark, 'Clúster cuántico': Atom }
   return (
     <Section id="coste" className="relative overflow-hidden">
       {/* tono claro tintado: la sección resalta entre las oscuras del dosier */}
@@ -728,23 +730,35 @@ export function CosteNoActuar() {
               <h3 className="font-display text-xl font-bold text-slate-900">{posicion.t}</h3>
             </div>
             <div className="relative mt-7 grid gap-4 sm:grid-cols-2">
+              {/* Logo-wall: incubadoras que ya lo hacen */}
               <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
-                <div className={label}><ArrowUpRight size={14} strokeWidth={2.5} aria-hidden /> Ya lo hacen</div>
-                <ul className="mt-3 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className={label}><ArrowUpRight size={14} strokeWidth={2.5} aria-hidden /> Ya lo hacen</div>
+                  <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-bold tabular-nums text-brand-700">{posicion.refs.length}</span>
+                </div>
+                <ul className="mt-3 space-y-1">
                   {posicion.refs.map((r) => (
-                    <li key={r} className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-800">
-                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />{r}
+                    <li key={r} className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-white">
+                      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-100 to-white text-[11px] font-extrabold text-brand-700 ring-1 ring-brand-200">{mono(r)}</span>
+                      <span className="text-[13px] font-semibold leading-tight text-slate-800">{r}</span>
                     </li>
                   ))}
                 </ul>
               </div>
+              {/* Activos con icono */}
               <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
                 <div className={label}>Boadilla lo tiene pero no capitaliza</div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {posicion.assets.map((a) => (
-                    <span key={a} className="rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-brand-700 ring-1 ring-brand-200">{a}</span>
-                  ))}
-                </div>
+                <ul className="mt-3 space-y-1">
+                  {posicion.assets.map((a) => {
+                    const Ic = assetIcon[a] || Target
+                    return (
+                      <li key={a} className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-white">
+                        <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={16} strokeWidth={2} /></span>
+                        <span className="text-[13px] font-medium text-slate-700">{a}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
               </div>
             </div>
             <p className="relative mt-6 text-[15px] leading-relaxed text-slate-700">{posicion.d}</p>
