@@ -74,7 +74,7 @@ export function ImpactoEsperado() {
           return (
             <Reveal key={c.label} delay={i * 60} className="relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-16px_rgba(13,77,140,0.25)]">
               <span className="absolute right-3 top-3 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{yrLabel}</span>
-              <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={22} strokeWidth={2} /></span>
+              <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70 shadow-sm"><Ic size={22} strokeWidth={2} /></span>
               <div className="mt-4 font-display text-4xl font-extrabold tracking-tight text-brand-700">{c.y[yr]}</div>
               <div className="mt-1 text-sm text-slate-600">{c.label}</div>
             </Reveal>
@@ -127,7 +127,7 @@ export function Retorno() {
             const Ic = RET_ICONS[i] || Target
             return (
               <Reveal key={c.t} delay={i * 60} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-[0_10px_28px_-16px_rgba(13,77,140,0.3)]">
-                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={20} strokeWidth={2} /></span>
+                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70 shadow-sm"><Ic size={20} strokeWidth={2} /></span>
                 <div>
                   <h3 className="font-display font-bold text-slate-900">{c.t}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.d}</p>
@@ -644,7 +644,7 @@ export function Faq() {
 export function CosteNoActuar() {
   const [fuga, posicion] = COSTE.cards
   const card = "group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(13,77,140,0.22)] transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_16px_40px_-14px_rgba(13,77,140,0.34)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-brand-600 before:via-brand-500 before:to-brand-300 before:content-[''] sm:p-8 print-block"
-  const badge = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-200'
+  const badge = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70 shadow-sm'
   const label = 'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600'
   const mono = (s) => s.split(/[\s(]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
   const assetIcon = { Renta: Coins, Talento: Users, 'Tejido empresarial': Building2, 'Ciudad Grupo Santander': Landmark, 'Clúster cuántico': Atom }
@@ -709,7 +709,7 @@ export function CosteNoActuar() {
                     const Ic = assetIcon[a] || Target
                     return (
                       <li key={a} className="group/row flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-white">
-                        <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-200 transition-transform group-hover/row:scale-105"><Ic size={16} strokeWidth={2} /></span>
+                        <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70 shadow-sm transition-transform group-hover/row:scale-105"><Ic size={16} strokeWidth={2} /></span>
                         <span className="text-[13px] font-medium text-slate-700">{a}</span>
                       </li>
                     )
@@ -748,7 +748,7 @@ export function QueEsBti() {
             const Ic = TESIS_ICONS[m.icon] || Target
             return (
               <Reveal key={m.t} delay={i * 60} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-[0_10px_28px_-16px_rgba(13,77,140,0.3)]">
-                <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-200"><Ic size={18} strokeWidth={2} /></span>
+                <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70 shadow-sm"><Ic size={18} strokeWidth={2} /></span>
                 <h4 className="mt-3 font-display text-sm font-bold text-slate-900">{m.t}</h4>
                 <p className="mt-1 text-[13px] leading-snug text-slate-600">{m.d}</p>
               </Reveal>

@@ -35,8 +35,8 @@ export default {
       },
       maxWidth: { content: '1120px' },
       boxShadow: {
-        card: '0 4px 20px rgba(13,77,140,0.08)',
-        cardhover: '0 12px 32px rgba(13,77,140,0.16)',
+        card: '0 1px 2px rgba(13,77,140,0.05), 0 8px 24px -10px rgba(13,77,140,0.14)',
+        cardhover: '0 2px 4px rgba(13,77,140,0.06), 0 18px 40px -12px rgba(13,77,140,0.22)',
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out both',
