@@ -1,5 +1,14 @@
 // Tabla en escritorio, tarjetas apiladas en móvil (etiqueta:valor). Sin scroll horizontal.
 // cols: [{key,label,align,highlightCol}], rows: [{...}], rowHighlight: (row)=>bool
+import { Check } from 'lucide-react'
+
+// Renderiza ✔ como icono profesional y — como guion atenuado; el resto, texto.
+function cell(v) {
+  if (v === '✔' || v === '✓') return <Check size={18} strokeWidth={2.5} aria-label="Sí" className="inline-block text-emerald-600" />
+  if (v === '—' || v === '-') return <span aria-label="No" className="text-slate-300">—</span>
+  return v
+}
+
 export default function ResponsiveTable({ cols, rows, rowHighlight, caption }) {
   return (
     <div className="chart-box">
@@ -23,7 +32,7 @@ export default function ResponsiveTable({ cols, rows, rowHighlight, caption }) {
                 {cols.map((c) => (
                   <td key={c.key}
                     className={`border-b border-slate-100 px-4 py-3 ${c.align === 'right' ? 'text-right tabular-nums' : c.align === 'center' ? 'text-center tabular-nums' : ''} ${c.strong ? 'text-brand-800' : ''} ${c.highlightCol ? 'bg-brand-50/70 font-semibold text-brand-800' : ''}`}>
-                    {r[c.key]}
+                    {cell(r[c.key])}
                   </td>
                 ))}
               </tr>
@@ -40,7 +49,7 @@ export default function ResponsiveTable({ cols, rows, rowHighlight, caption }) {
               {cols.slice(1).map((c) => (
                 <div key={c.key} className="flex flex-col">
                   <dt className="text-xs uppercase tracking-wide text-slate-600">{c.label}</dt>
-                  <dd className="font-medium tabular-nums">{r[c.key]}</dd>
+                  <dd className="font-medium tabular-nums">{cell(r[c.key])}</dd>
                 </div>
               ))}
             </dl>

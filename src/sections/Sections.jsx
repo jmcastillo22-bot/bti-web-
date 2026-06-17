@@ -21,7 +21,7 @@ import {
   TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
   Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
   Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom, ArrowDown,
-  Rocket, Briefcase, Handshake, BadgeEuro, MapPin, Sparkles,
+  Rocket, Briefcase, Handshake, BadgeEuro, MapPin, Sparkles, Check,
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
@@ -259,7 +259,7 @@ export function Programa() {
         </div>
         <div className="card p-6">
           <ul className="grid gap-2 sm:grid-cols-2">
-            {PAQUETE.incluye.map((s) => <li key={s} className="flex gap-2 text-sm text-slate-700"><span className="text-brand-600">✔</span>{s}</li>)}
+            {PAQUETE.incluye.map((s) => <li key={s} className="flex gap-2 text-sm text-slate-700"><Check size={15} strokeWidth={2.5} aria-hidden className="mt-0.5 shrink-0 text-brand-600" />{s}</li>)}
           </ul>
           <div className="mt-4 border-t border-slate-100 pt-4">
             <div className="eyebrow mb-2 text-slate-500">Servicios opcionales</div>
@@ -499,7 +499,7 @@ export function Gobernanza() {
           {GOBERNANZA_ORG.ramas.map((r) => <div key={r} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-center text-xs font-medium text-brand-700">{r}</div>)}
         </div>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-          {GOBERNANZA_ORG.features.map((f) => <span key={f} className="flex items-center gap-1.5 text-sm text-slate-600"><span className="text-brand-600">✔</span>{f}</span>)}
+          {GOBERNANZA_ORG.features.map((f) => <span key={f} className="flex items-center gap-1.5 text-sm text-slate-600"><Check size={15} strokeWidth={2.5} aria-hidden className="mt-0.5 shrink-0 text-brand-600" />{f}</span>)}
         </div>
       </div>
 
@@ -588,7 +588,7 @@ export function CuadroKpis() {
 
       <h3 className="mb-3 mt-12 text-xl font-bold">Validación frente a casos reales</h3>
       <ul className="grid gap-2 sm:grid-cols-2">
-        {KPIS_VALIDACION.map((v) => <li key={v} className="flex gap-2 text-sm text-slate-700"><span className="text-brand-600">✔</span>{v}</li>)}
+        {KPIS_VALIDACION.map((v) => <li key={v} className="flex gap-2 text-sm text-slate-700"><Check size={15} strokeWidth={2.5} aria-hidden className="mt-0.5 shrink-0 text-brand-600" />{v}</li>)}
       </ul>
     </Section>
   )
