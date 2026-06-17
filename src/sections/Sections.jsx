@@ -50,7 +50,6 @@ export function ImpactoEsperado() {
   const [yr, setYr] = useState('a3')
   const years = [['a1', 'Año 1'], ['a2', 'Año 2'], ['a3', 'Año 3']]
   const yrLabel = { a1: 'Año 1', a2: 'Año 2', a3: 'Año 3' }[yr]
-  const maxBar = Math.max(...D.multiplier.bars.map((b) => b.n))
   return (
     <Section id="impacto" alt>
       <Heading num="03" icon={TrendingUp} eyebrow="Impacto esperado" title={D.t} sub={D.sub} />
@@ -80,25 +79,6 @@ export function ImpactoEsperado() {
           )
         })}
       </div>
-
-      {/* mini-gráfico: efecto multiplicador */}
-      <Reveal className="mt-6 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-brand-50/60 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-16px_rgba(13,77,140,0.2)]">
-        <h3 className="font-display text-lg font-bold text-slate-900">{D.multiplier.t}</h3>
-        <p className="mt-1 max-w-2xl text-sm text-slate-600">{D.multiplier.sub}</p>
-        <div className="mt-5 space-y-3.5">
-          {D.multiplier.bars.map((b) => (
-            <div key={b.label}>
-              <div className="mb-1 flex items-baseline justify-between gap-3">
-                <span className="text-[13px] font-medium text-slate-700">{b.label}</span>
-                <span className="font-display text-sm font-bold tabular-nums text-brand-700">{b.value}</span>
-              </div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
-                <div className={`h-full rounded-full ${b.hero ? 'bg-gradient-to-r from-brand-700 via-brand-600 to-brand-400' : 'bg-brand-300'}`} style={{ width: `${Math.max(6, Math.round((b.n / maxBar) * 100))}%` }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </Reveal>
 
       {/* tabla con columna del año activo resaltada */}
       <div className="mt-6">
@@ -135,21 +115,27 @@ export function Retorno() {
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-16px_rgba(13,77,140,0.22)] sm:p-7 print-block">
           <h3 className="font-display text-lg font-bold text-slate-900">{E.titulo}</h3>
           <p className="mt-1 text-sm text-slate-600">{E.sub}</p>
-          <div className="mt-6 space-y-5">
+          <div className="mt-6 space-y-3" role="img" aria-label={`Efecto multiplicador en 3 años: ${E.bars.map((b) => `${b.name} ${b.valor} k€`).join('; ')}.`}>
             {E.bars.map((bar) => (
-              <div key={bar.name}>
-                <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[13px]">
-                  <span className="font-medium text-slate-700">{bar.name}</span>
-                  <span className="font-display font-bold tabular-nums text-slate-900">{bar.valor.toLocaleString('es-ES')} k€</span>
-                </div>
-                <div className="h-3.5 overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full rounded-full" style={{ width: `${Math.min(100, (bar.valor / max) * 100)}%`, background: bar.color }} />
+              <div key={bar.name} className="flex items-center gap-3">
+                <span className="w-28 shrink-0 text-right text-[12px] font-medium leading-tight text-slate-600 sm:w-40">{bar.name}</span>
+                <div className="relative h-6 flex-1">
+                  {[0, 25, 50, 75, 100].map((p) => (
+                    <span key={p} aria-hidden className="absolute inset-y-0 w-px bg-slate-100" style={{ left: `${p}%` }} />
+                  ))}
+                  <div className="absolute inset-y-0 left-0 flex items-center justify-end rounded-sm pr-2" style={{ width: `${Math.min(100, (bar.valor / max) * 100)}%`, background: bar.color }}>
+                    <span className="font-display text-[11px] font-bold tabular-nums text-white">{bar.valor.toLocaleString('es-ES')}</span>
+                  </div>
                 </div>
               </div>
             ))}
-          </div>
-          <div className="mt-3 flex justify-between text-[11px] tabular-nums text-slate-400">
-            {(E.ticks || []).map((t) => <span key={t}>{t} k€</span>)}
+            {/* eje X alineado al área de barras */}
+            <div className="flex items-center gap-3 pt-1">
+              <span className="w-28 shrink-0 sm:w-40" />
+              <div className="flex flex-1 justify-between text-[11px] tabular-nums text-slate-400">
+                {(E.ticks || []).map((t) => <span key={t}>{t} k€</span>)}
+              </div>
+            </div>
           </div>
         </div>
         {/* Der · 4 bullets con icono profesional */}
