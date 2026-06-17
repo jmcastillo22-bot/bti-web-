@@ -19,16 +19,15 @@ export const STATUS = {
   hito: 'Presentación a Alcaldía e Intervención',
 }
 
-// Menú · refleja el arco de la propuesta (todos los ids existen como sección).
+// Menú · 7 hitos del arco, en orden de scroll (Evidencia→Modelo/Programa,
+// Retorno/KPIs→Impacto, Financiación/Plan→Inversión quedan agrupados).
 export const NAV = [
   { id: 'coste', label: 'Reto' },
   { id: 'que-es', label: 'Modelo' },
   { id: 'programa', label: 'Programa' },
-  { id: 'evidencia', label: 'Evidencia' },
   { id: 'impacto', label: 'Impacto' },
   { id: 'gobernanza', label: 'Gobernanza' },
   { id: 'inversion', label: 'Inversión' },
-  { id: 'plan', label: 'Plan' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -337,11 +336,8 @@ export const REDITO = [
 export const PRENSA_SUB = 'Titulares ilustrativos del impacto comunicable del proyecto: el rédito político que Boadilla podrá presentar públicamente.'
 export const PRENSA = [
   { cat: 'Economía local', titular: 'Boadilla activa su hub de innovación por 2 € por habitante y sin subir la presión fiscal' },
-  { cat: 'Empleo e innovación', titular: 'El Ayuntamiento conecta universidad y empresa para generar 50 empleos cualificados en tres años' },
   { cat: 'Inversión', titular: 'Por cada euro municipal, Boadilla moviliza diez en inversión privada para sus startups' },
   { cat: 'Deep tech', titular: 'El primer Clúster de Computación Cuántica de Madrid encuentra en Boadilla su cantera de startups' },
-  { cat: 'Territorio', titular: 'Boadilla se consolida como el referente tecnológico del noroeste de Madrid' },
-  { cat: 'Formación y talento', titular: 'Boadilla conecta su Formación Profesional con el emprendimiento: del aula a la empresa en el hub municipal' },
 ]
 
 // ── 11 · GOBERNANZA ─────────────────────────────────────────────────────────
@@ -654,7 +650,7 @@ export const ESCENARIOS = {
     { label: '180 k€', valorNum: 180000, tag: 'Ampliado', partidas: { 'Dirección': 50000, 'Captación': 24000, 'Mentores': 38000, 'Plataforma': 28000, 'Eventos': 24000, 'Medición': 16000 }, valor: 'Innovación abierta, convenios universitarios y más mentores senior.' },
     { label: '250 k€', valorNum: 250000, tag: 'Referencia', partidas: { 'Dirección': 70000, 'Captación': 34000, 'Mentores': 52000, 'Plataforma': 40000, 'Eventos': 32000, 'Medición': 22000 }, valor: 'Hub de referencia: fondo de coinversión y oficina de fondos europeos.' },
   ],
-  escalado: ['40 k€', '120 k€', '180 k€', '250 k€'],
+  escalado: ['40 k€', '140 k€', '180 k€', '250 k€'],
   escaladoNota: 'El contrato municipal de 2026 (40.000 €) correspondería a un piloto de medio año; escala a régimen recurrente en 2027. (Tramos del modelo escalable; la propuesta vigente es el fee fijo de 140.000 €.)',
 }
 
