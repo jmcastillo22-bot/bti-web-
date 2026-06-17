@@ -1,5 +1,5 @@
 import {
-  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList,
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList, Cell,
 } from 'recharts'
 import { useInView, useIsPrint } from '../lib/hooks'
 import { ChartTip, axisStyle } from './common'
@@ -151,6 +151,42 @@ export function InvestmentBars({ data }) {
         </BarChart>
       </ResponsiveContainer>
       <Legend items={[['Inversión movilizada por las startups', DATA.inversion], ['Cofinanciación al Ayuntamiento', DATA.municipal]]} />
+    </div>
+  )
+}
+
+// Efecto multiplicador: barras HORIZONTALES (aportación municipal vs inversión/fondos
+// movilizados, en k€). Mismo gráfico que producción: eje 0–2400 k€, rejilla vertical,
+// etiquetas de categoría a la izquierda (envueltas a 2 líneas), animado al entrar en vista.
+function MultTick({ x, y, payload }) {
+  const words = String(payload.value).split(' ')
+  const mid = Math.ceil(words.length / 2)
+  const l1 = words.slice(0, mid).join(' ')
+  const l2 = words.slice(mid).join(' ')
+  return (
+    <text x={x} y={y} textAnchor="end" fontFamily="Inter, sans-serif" fontSize={12} fill="#475569">
+      <tspan x={x} dy={l2 ? '-0.1em' : '0.32em'}>{l1}</tspan>
+      {l2 && <tspan x={x} dy="1.1em">{l2}</tspan>}
+    </text>
+  )
+}
+
+export function EfectoMultBars({ data, max = 2400, ticks = [0, 600, 1200, 1800, 2400] }) {
+  const { ref, animate } = useAnim()
+  return (
+    <div ref={ref} className="chart-box" role="img"
+      aria-label={`Efecto multiplicador a 3 años: ${data.map((d) => `${d.name}, ${d.valor} mil euros`).join('; ')}.`}>
+      <ResponsiveContainer width="100%" height={230}>
+        <BarChart layout="vertical" data={data} margin={{ left: 8, right: 16, top: 6, bottom: 4 }} barCategoryGap="30%">
+          <CartesianGrid horizontal={false} stroke="#E2E8F0" />
+          <XAxis type="number" domain={[0, max]} ticks={ticks} tick={axisStyle} tickFormatter={(v) => `${v} k€`} />
+          <YAxis type="category" dataKey="name" width={120} tickLine={false} axisLine={false} tick={<MultTick />} />
+          <Tooltip content={<ChartTip unit=" k€" />} cursor={{ fill: 'rgba(13,77,140,0.05)' }} />
+          <Bar dataKey="valor" radius={[0, 5, 5, 0]} isAnimationActive={animate}>
+            {data.map((d) => <Cell key={d.name} fill={d.color} />)}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
     </div>
   )
 }

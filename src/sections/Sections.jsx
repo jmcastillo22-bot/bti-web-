@@ -25,6 +25,7 @@ import {
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
+const EfectoMultBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.EfectoMultBars })))
 const FunnelChart = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.FunnelChart })))
 
 const ChartSkel = ({ h = 280 }) => (
@@ -115,27 +116,8 @@ export function Retorno() {
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-16px_rgba(13,77,140,0.22)] sm:p-7 print-block">
           <h3 className="font-display text-lg font-bold text-slate-900">{E.titulo}</h3>
           <p className="mt-1 text-sm text-slate-600">{E.sub}</p>
-          <div className="mt-6 space-y-3" role="img" aria-label={`Efecto multiplicador en 3 años: ${E.bars.map((b) => `${b.name} ${b.valor} k€`).join('; ')}.`}>
-            {E.bars.map((bar) => (
-              <div key={bar.name} className="flex items-center gap-3">
-                <span className="w-28 shrink-0 text-right text-[12px] font-medium leading-tight text-slate-600 sm:w-40">{bar.name}</span>
-                <div className="relative h-6 flex-1">
-                  {[0, 25, 50, 75, 100].map((p) => (
-                    <span key={p} aria-hidden className="absolute inset-y-0 w-px bg-slate-100" style={{ left: `${p}%` }} />
-                  ))}
-                  <div className="absolute inset-y-0 left-0 flex items-center justify-end rounded-sm pr-2" style={{ width: `${Math.min(100, (bar.valor / max) * 100)}%`, background: bar.color }}>
-                    <span className="font-display text-[11px] font-bold tabular-nums text-white">{bar.valor.toLocaleString('es-ES')}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-            {/* eje X alineado al área de barras */}
-            <div className="flex items-center gap-3 pt-1">
-              <span className="w-28 shrink-0 sm:w-40" />
-              <div className="flex flex-1 justify-between text-[11px] tabular-nums text-slate-400">
-                {(E.ticks || []).map((t) => <span key={t}>{t} k€</span>)}
-              </div>
-            </div>
+          <div className="mt-4">
+            <Chart h={230}><EfectoMultBars data={E.bars} max={max} ticks={E.ticks} /></Chart>
           </div>
         </div>
         {/* Der · 4 bullets con icono profesional */}
