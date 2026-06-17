@@ -114,11 +114,11 @@ export const COSTE = {
       key: 'posicion',
       t: 'Sin posicionamiento propio',
       refs: ['Las Rozas Innova', 'CIEM Zaragoza', 'Barcelona Activa', 'Promálaga (Málaga)', 'València Activa', 'Bilbao Ekintza'],
-      d: 'Otros municipios ya vinculan su marca a la innovación. Boadilla aún no capitaliza sus activos diferenciales en un hub reconocible.',
       assets: ['Renta', 'Talento', 'Tejido empresarial', 'Ciudad Grupo Santander', 'Clúster cuántico'],
-      foot: 'El Benchmark de la propuesta detalla estas diferencias de enfoque e inversión.',
     },
   ],
+  closing: 'Otros municipios ya vinculan su marca a la innovación. Boadilla todavía no convierte sus activos diferenciales en un hub reconocible.',
+  transition: 'En la siguiente sección se presenta BTI como la infraestructura que cierra esta brecha.',
 }
 
 // ── 5 · QUÉ ES BTI ──────────────────────────────────────────────────────────

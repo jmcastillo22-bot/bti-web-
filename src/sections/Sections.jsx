@@ -20,7 +20,7 @@ import { PARTIDA_COLOR } from '../lib/dataColors'
 import {
   TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
   Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
-  Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom,
+  Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom, ArrowDown,
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
@@ -746,14 +746,14 @@ export function CosteNoActuar() {
                   ))}
                 </ul>
               </div>
-              {/* Activos con icono */}
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
-                <div className={label}>Boadilla lo tiene pero no capitaliza</div>
+              {/* Activos de Boadilla → checklist en azul muy suave */}
+              <div className="rounded-2xl border border-brand-100 bg-brand-50/60 p-5">
+                <div className={label}>Boadilla lo tiene</div>
                 <ul className="mt-3 space-y-1">
                   {posicion.assets.map((a) => {
                     const Ic = assetIcon[a] || Target
                     return (
-                      <li key={a} className="group/row flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-brand-50">
+                      <li key={a} className="group/row flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-white">
                         <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-200 transition-transform group-hover/row:scale-105"><Ic size={16} strokeWidth={2} /></span>
                         <span className="text-[13px] font-medium text-slate-700">{a}</span>
                       </li>
@@ -762,10 +762,16 @@ export function CosteNoActuar() {
                 </ul>
               </div>
             </div>
-            <p className="relative mt-6 text-[15px] leading-relaxed text-slate-700">{posicion.d}</p>
-            <p className="relative mt-auto border-t border-slate-200 pt-4 text-[13px] text-slate-500">{posicion.foot}</p>
           </Reveal>
         </div>
+
+        {/* Cierre + transición a "Qué es BTI" */}
+        <Reveal delay={160} className="relative mx-auto mt-8 max-w-3xl text-center">
+          <p className="text-base font-medium text-slate-700 sm:text-lg">{COSTE.closing}</p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-slate-500">
+            <ArrowDown size={14} strokeWidth={2} aria-hidden className="text-brand-500" />{COSTE.transition}
+          </p>
+        </Reveal>
       </div>
     </Section>
   )
