@@ -204,19 +204,6 @@ export function Evidencia() {
         </div>
       </div>
 
-      <h3 className="mb-2 mt-12 text-xl font-bold">{BENCH_COSTE.t}</h3>
-      <p className="mb-4 max-w-2xl text-slate-600">{BENCH_COSTE.intro}</p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {BENCH_COSTE.barras.map((b, i) => (
-          <Reveal key={b.caso} delay={i * 60} className={`card p-5 ${b.highlight ? 'bg-brand-900 text-white ring-2 ring-amber-300' : ''}`}>
-            <div className={`font-display text-sm font-semibold ${b.highlight ? 'text-brand-100' : 'text-slate-600'}`}>{b.caso}</div>
-            <div className={`mt-1 font-display text-2xl font-extrabold ${b.highlight ? 'text-amber-300' : 'text-brand-700'}`}>{b.coste}</div>
-            <p className={`mt-1 text-xs ${b.highlight ? 'text-brand-200' : 'text-slate-600'}`}>{b.detalle}</p>
-          </Reveal>
-        ))}
-      </div>
-      <p className="mt-3 text-[13px] italic text-slate-500">{BENCH_COSTE.nota}</p>
-
       <h3 className="mb-2 mt-12 text-xl font-bold">{BTI_DISTINTO.t}</h3>
       <p className="mb-4 text-slate-600">{BTI_DISTINTO.sub}</p>
       <ResponsiveTable
@@ -390,6 +377,20 @@ export function Inversion() {
       <h3 className="mb-2 mt-12 text-xl font-bold">Calcula el coste para tu municipio</h3>
       <p className="mb-4 max-w-2xl text-slate-600">El fee es fijo: cuanto mayor el municipio, menor el coste por habitante.</p>
       <Calculator />
+
+      {/* Benchmark coste/habitante (incorporado a §10 Inversión) */}
+      <h3 className="mb-2 mt-12 text-xl font-bold">{BENCH_COSTE.t}</h3>
+      <p className="mb-4 max-w-2xl text-slate-600">{BENCH_COSTE.intro}</p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {BENCH_COSTE.barras.map((b, i) => (
+          <Reveal key={b.caso} delay={i * 60} className={`card p-5 ${b.highlight ? 'bg-brand-900 text-white ring-2 ring-amber-300' : ''}`}>
+            <div className={`font-display text-sm font-semibold ${b.highlight ? 'text-brand-100' : 'text-slate-600'}`}>{b.caso}</div>
+            <div className={`mt-1 font-display text-2xl font-extrabold ${b.highlight ? 'text-amber-300' : 'text-brand-700'}`}>{b.coste}</div>
+            <p className={`mt-1 text-xs ${b.highlight ? 'text-brand-200' : 'text-slate-600'}`}>{b.detalle}</p>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-3 text-[13px] italic text-slate-500">{BENCH_COSTE.nota}</p>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
