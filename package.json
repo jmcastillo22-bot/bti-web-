@@ -12,6 +12,7 @@
     "verify:pdf": "bash scripts/verify-dossier.sh",
     "build:full": "vite build && node scripts/generate-dossier.mjs && bash scripts/verify-dossier.sh",
     "deploy:beta": "bash ops/deploy.sh innovation-hub",
+    "deploy:promote": "bash ops/deploy.sh promote",
     "deploy:prod-incubator": "bash ops/deploy.sh incubator"
   },
   "dependencies": {

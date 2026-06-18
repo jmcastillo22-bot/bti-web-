@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from 'react'
-import { Section, Heading, Reveal, ImpactPill } from '../components/primitives'
+import { Section, Heading, Reveal, ImpactPill, Callout } from '../components/primitives'
 import ResponsiveTable from '../components/ResponsiveTable'
 import Accordion from '../components/Accordion'
 import Calculator from '../components/Calculator'
@@ -21,7 +21,7 @@ import {
   TrendingUp, Coins, Network, BarChart3, Route, Landmark, CalendarRange, Newspaper, Scale,
   Gauge, ShieldAlert, HelpCircle, Flag, Quote, AlertTriangle, CheckCircle2,
   Target, TrendingDown, Building2, Wallet, ArrowUpRight, Users, Atom, ArrowDown,
-  Rocket, Briefcase, Handshake, BadgeEuro, MapPin, Sparkles, Check,
+  Rocket, Briefcase, Handshake, BadgeEuro, MapPin, Sparkles, Check, Info,
 } from 'lucide-react'
 
 const TrajectoryBars = lazy(() => import('../charts/HomeCharts').then((m) => ({ default: m.TrajectoryBars })))
@@ -44,6 +44,7 @@ function Chart({ children, h }) {
 }
 
 const eurNum = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0
+const COHORTE_COLORS = ['#0A3D70', '#2563A8', '#4B9BED', '#80A3E5']
 
 /* 01 · IMPACTO ESPERADO */
 const IMPACT_ICONS = { Rocket, Briefcase, TrendingUp, Handshake }
@@ -98,8 +99,11 @@ export function ImpactoEsperado() {
         <p className="mt-3 text-[13px] italic text-slate-500">{D.tablaNota}</p>
       </div>
 
-      {/* cierre de sección */}
-      <p className="mt-8 border-t border-slate-200 pt-5 text-sm text-slate-500">{D.closing}</p>
+      {/* cierre de sección · cuadro destacado */}
+      <div className="mt-8 flex items-start gap-4 rounded-2xl bg-brand-900 p-6 text-white shadow-card print-block sm:p-7">
+        <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-brand-900 shadow-sm"><Gauge size={22} strokeWidth={2.25} /></span>
+        <p className="font-display text-base font-semibold leading-relaxed text-brand-50 sm:text-lg">{D.closing}</p>
+      </div>
     </Section>
   )
 }
@@ -158,7 +162,7 @@ export function Evidencia() {
   return (
     <Section id="evidencia" alt>
       <Heading num="04" icon={BarChart3} eyebrow="Investigación y validación" title="La propuesta, respaldada con evidencia"
-        sub="No es un folleto: cada afirmación clave va con su dato y su fuente." />
+        sub="Cada afirmación clave va acompañada de su dato y su fuente." />
 
       <h3 className="mb-4 text-xl font-bold">{MEJORES.t}</h3>
       <div className="grid gap-4 lg:grid-cols-3">
@@ -170,9 +174,9 @@ export function Evidencia() {
         ))}
       </div>
 
-      <h3 className="mb-4 mt-12 text-xl font-bold">Benchmark de incubadoras municipales</h3>
+      <h3 className="mb-4 mt-12 text-xl font-bold">Comparativa de incubadoras municipales</h3>
       <ResponsiveTable
-        caption="Benchmark de incubadoras municipales"
+        caption="Comparativa de incubadoras municipales"
         cols={[
           { key: 'caso', label: 'Caso', strong: true },
           { key: 'poblacion', label: 'Población', align: 'right' },
@@ -208,7 +212,7 @@ export function Evidencia() {
       <h3 className="mb-2 mt-12 text-xl font-bold">{BTI_DISTINTO.t}</h3>
       <p className="mb-4 text-slate-600">{BTI_DISTINTO.sub}</p>
       <ResponsiveTable
-        caption="Brecha de mercado: incubadoras actuales vs BTI"
+        caption="Brecha de mercado: incubadoras actuales frente a BTI"
         cols={[
           { key: 'cap', label: 'Capacidad', strong: true },
           { key: 'actuales', label: 'Incubadoras actuales', align: 'center' },
@@ -216,7 +220,16 @@ export function Evidencia() {
         ]}
         rows={BTI_DISTINTO.filas}
       />
-      <p className="mt-3 text-[13px] italic text-slate-500">{BTI_DISTINTO.nota}</p>
+      <div className="mt-6 overflow-hidden rounded-3xl bg-brand-900 p-7 text-white shadow-card print-block sm:p-9">
+        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+          <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-brand-900 shadow-sm"><Sparkles size={28} strokeWidth={2.25} /></span>
+          <p className="font-display text-lg font-bold leading-snug text-white sm:text-xl">{BTI_DISTINTO.nota}</p>
+        </div>
+        <div className="no-print mt-6 sm:pl-[4.75rem]">
+          <a href={CALCOM} target="_blank" rel="noopener" onClick={() => track('agendar', { from: 'bti-distinto' })}
+            className="btn-primary inline-flex bg-amber-400 text-brand-900 hover:bg-amber-300 active:scale-[0.98]">Solicitar una reunión →</a>
+        </div>
+      </div>
 
       <h3 className="mb-4 mt-12 text-xl font-bold">Lecturas críticas</h3>
       <div className="grid gap-4 lg:grid-cols-3">
@@ -234,14 +247,14 @@ export function Evidencia() {
 /* 05 · EL PROGRAMA BTI */
 export function Programa() {
   const print = useIsPrint()
-  const [openMod, setOpenMod] = useState(0)
+  const [openMod, setOpenMod] = useState(-1)
   return (
     <Section id="programa">
       <Heading num="03" icon={Route} eyebrow="El programa BTI" title={PAQUETE.t} sub={PAQUETE.sub} />
 
       <div className="mb-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="card flex flex-col justify-center bg-brand-900 p-6 text-center text-white print-block">
-          <div className="eyebrow text-brand-200">Fee anual</div>
+          <div className="eyebrow text-brand-200">Cuota anual</div>
           <div className="font-display text-5xl font-extrabold">{PAQUETE.fee}</div>
           <p className="mt-3 text-xs leading-relaxed text-brand-200">{PAQUETE.meta}</p>
         </div>
@@ -291,9 +304,25 @@ export function Programa() {
           <Chart h={200}><FunnelChart data={EMBUDO} /></Chart>
         </div>
         <div className="card p-6">
-          <h3 className="mb-3 text-lg font-bold">Mix objetivo de la cohorte</h3>
-          <div className="flex flex-wrap gap-2">{COHORTE_MIX.map((c) => <span key={c} className="chip text-base">{c}</span>)}</div>
-          <p className="mt-4 text-sm text-slate-600">{COHORTE_NOTA}</p>
+          <h3 className="mb-1 text-lg font-bold">Composición objetivo de la cohorte</h3>
+          <p className="mb-4 text-sm text-slate-500">6 empresas por cohorte, por área</p>
+          <div className="space-y-3">
+            {COHORTE_MIX.map((c, i) => {
+              const color = COHORTE_COLORS[i % COHORTE_COLORS.length]
+              return (
+                <div key={c.s}>
+                  <div className="mb-1 flex items-baseline justify-between text-sm">
+                    <span className="font-medium text-slate-700">{c.s}</span>
+                    <span className="font-display font-bold tabular-nums text-brand-800">{c.q}</span>
+                  </div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-full rounded-full" style={{ width: `${(c.max / 3) * 100}%`, background: color }} />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          <p className="mt-4 border-t border-slate-100 pt-3 text-sm text-slate-600">{COHORTE_NOTA}</p>
         </div>
       </div>
     </Section>
@@ -316,7 +345,7 @@ function ComparadorAnos() {
       </div>
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <div className="card flex flex-col bg-brand-900 p-6 text-white print-block">
-          <div className="eyebrow text-brand-200">{ev.anio} · fee municipal</div>
+          <div className="eyebrow text-brand-200">{ev.anio} · cuota municipal</div>
           <div className="font-display text-5xl font-extrabold">{ev.fee}</div>
           <div className="mt-1 text-sm text-brand-300">Constante los 3 años</div>
           <div className="mt-5 border-t border-white/10 pt-4">
@@ -325,7 +354,7 @@ function ComparadorAnos() {
           </div>
         </div>
         <div className="card p-6 print-block">
-          <h3 className="mb-1 font-display text-base font-semibold text-brand-800">Gastos por partida del fee anual</h3>
+          <h3 className="mb-1 font-display text-base font-semibold text-brand-800">Gastos por partida de la cuota anual</h3>
           <p className="mb-4 text-xs italic text-slate-500">Desglose orientativo; suma {GASTOS_TOTAL}. Igual cada anualidad.</p>
           <div className="space-y-3">
             {GASTOS_PARTIDA.map((g, i) => (
@@ -354,7 +383,7 @@ export function Inversion() {
   return (
     <Section id="inversion" alt>
       <Heading num="10" icon={Landmark} eyebrow="Inversión y modelo financiero" title="Un presupuesto transparente y escalable"
-        sub="Fee municipal fijo de 140.000 € al año durante 3 años. Mismo importe cada anualidad; el impacto crece apalancando cofinanciación europea, no subiendo el fee." />
+        sub="Cuota municipal fija de 140.000 € al año durante 3 años. Mismo importe cada anualidad; el impacto crece apalancando cofinanciación europea, no subiendo la cuota." />
 
       <ComparadorAnos />
 
@@ -362,7 +391,7 @@ export function Inversion() {
       <p className="mb-4 max-w-2xl text-slate-600">{TRAYECTORIA_NOTA}</p>
       <div className="card p-6"><Chart h={300}><TrajectoryBars data={TRAYECTORIA} /></Chart></div>
 
-      <h3 className="mb-2 mt-12 text-xl font-bold">Vivero propio vs. BTI</h3>
+      <h3 className="mb-2 mt-12 text-xl font-bold">Vivero propio frente a BTI</h3>
       <p className="mb-4 max-w-2xl text-slate-600">{VIVERO_NOTA}</p>
       <ResponsiveTable
         caption="Comparativa vivero municipal propio frente a BTI"
@@ -376,7 +405,7 @@ export function Inversion() {
       />
 
       <h3 className="mb-2 mt-12 text-xl font-bold">Calcula el coste para tu municipio</h3>
-      <p className="mb-4 max-w-2xl text-slate-600">El fee es fijo: cuanto mayor el municipio, menor el coste por habitante.</p>
+      <p className="mb-4 max-w-2xl text-slate-600">La cuota es fija: cuanto mayor el municipio, menor el coste por habitante.</p>
       <Calculator />
 
       {/* Benchmark coste/habitante (incorporado a §10 Inversión) */}
@@ -393,7 +422,7 @@ export function Inversion() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-3 text-[13px] italic text-slate-500">{BENCH_COSTE.nota}</p>
+      <div className="mt-4"><Callout tone="brand" icon={Info}>{BENCH_COSTE.nota}</Callout></div>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
@@ -433,7 +462,7 @@ export function Plan() {
           ))}
         </ol>
       </div>
-      <h3 className="mb-4 mt-12 text-xl font-bold">Umbrales de decisión que modificarían el rumbo</h3>
+      <h3 className="mb-4 mt-20 text-xl font-bold">Umbrales de decisión que modificarían el rumbo</h3>
       <div className="grid items-stretch gap-4 md:grid-cols-2">
         {PLAN_ALERTAS.map((a) => {
           const alerta = a.tipo === 'Alerta'
@@ -477,7 +506,7 @@ export function Gobernanza() {
   return (
     <Section id="gobernanza">
       <Heading num="08" icon={Scale} eyebrow="Gobernanza y dirección" title="¿Quién dirige esto?"
-        sub="El Ayuntamiento controla y supervisa; la operación se externaliza. Gobernanza de triple hélice, dashboard auditable y rendición de cuentas trimestral." />
+        sub="El Ayuntamiento controla y supervisa; la operación se externaliza. Gobernanza de triple hélice, cuadro de mando auditable y rendición de cuentas trimestral." />
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="card p-6">
           <h3 className="mb-3 rounded-xl bg-brand-800 px-4 py-3 text-center font-display text-base font-semibold text-white">Comité Estratégico de triple hélice</h3>
@@ -557,11 +586,11 @@ export function Gobernanza() {
 export function CuadroKpis() {
   return (
     <Section id="kpis" alt>
-      <Heading num="07" icon={Gauge} eyebrow="Cuadro de mando · KPIs" title="Cómo se mide y se justifica el gasto público"
+      <Heading num="07" icon={Gauge} eyebrow="Cuadro de mando · KPI" title="Cómo se mide y se justifica el gasto público"
         sub="Indicadores económicos y políticos/institucionales, con rendición trimestral al Ayuntamiento." />
-      <h3 className="mb-3 text-xl font-bold">KPIs económicos (metas acumuladas)</h3>
+      <h3 className="mb-3 text-xl font-bold">KPI económicos (metas acumuladas)</h3>
       <ResponsiveTable
-        caption="KPIs económicos · Año 1 / 2 / 3"
+        caption="KPI económicos · Año 1 / 2 / 3"
         cols={[
           { key: 'k', label: 'Indicador' },
           { key: 'a1', label: 'Año 1', align: 'right' },
@@ -572,9 +601,9 @@ export function CuadroKpis() {
       />
       <div className="mt-4 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-900 print-block">{KPIS_NOTA}</div>
 
-      <h3 className="mb-3 mt-12 text-xl font-bold">KPIs políticos e institucionales</h3>
+      <h3 className="mb-3 mt-12 text-xl font-bold">KPI políticos e institucionales</h3>
       <ResponsiveTable
-        caption="KPIs políticos e institucionales · Año 1 / 2 / 3"
+        caption="KPI políticos e institucionales · Año 1 / 2 / 3"
         cols={[
           { key: 'k', label: 'Indicador' },
           { key: 'a1', label: 'Año 1', align: 'right' },
@@ -585,9 +614,9 @@ export function CuadroKpis() {
       />
 
       <div className="mt-8 rounded-2xl bg-brand-900 p-8 text-center text-white print-block">
-        <span className="text-sm text-brand-200">Por cada euro de fee municipal</span>
+        <span className="text-sm text-brand-200">Por cada euro de cuota municipal</span>
         <div className="my-2 font-display text-6xl font-extrabold text-amber-300">×{APALANCAMIENTO.multiplier}</div>
-        <span className="text-sm text-brand-200">objetivo de inversión movilizada por las startups ({APALANCAMIENTO.movilizadaTotal})</span>
+        <span className="text-sm text-brand-200">objetivo de inversión movilizada por las empresas ({APALANCAMIENTO.movilizadaTotal})</span>
       </div>
 
       <h3 className="mb-3 mt-12 text-xl font-bold">Validación frente a casos reales</h3>
@@ -744,6 +773,8 @@ export function QueEsBti() {
     <Section id="que-es" alt>
       <Heading num="02" icon={Building2} eyebrow="Qué es BTI" title="La infraestructura de conversión que falta" sub={QUE_ES.def} />
 
+      <div className="mb-10"><Callout tone="dark" icon={Sparkles} title="La tesis">{TESIS.claim}</Callout></div>
+
       {/* Tesis resumida y visual (incorporada de la §02) */}
       <div className="mb-10">
         <h3 className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">La tesis, en breve</h3>
@@ -813,21 +844,25 @@ export function QueEsBti() {
       <h3 className="mb-2 mt-14 font-display text-2xl font-extrabold text-brand-900">El ecosistema de Boadilla</h3>
       <p className="mb-6 max-w-3xl text-slate-600">{ECOSISTEMA.intro}</p>
 
-      <div className="mb-10 rounded-2xl bg-brand-50 p-6 print-block">
-        <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
-          <div className="text-center">
-            <div className="eyebrow mb-2 text-brand-700">Recursos actuales</div>
-            <div className="flex flex-wrap justify-center gap-1.5">{ECOSISTEMA.flujo.recursos.map((r) => <span key={r} className="chip">{r}</span>)}</div>
+      <div className="mb-10 print-block">
+        <div className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+          {/* Cuadro 1 · Recursos actuales */}
+          <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-card">
+            <div className="eyebrow mb-3 text-brand-700">Recursos actuales</div>
+            <div className="flex flex-1 flex-wrap content-center justify-center gap-1.5">{ECOSISTEMA.flujo.recursos.map((r) => <span key={r} className="chip">{r}</span>)}</div>
           </div>
-          <div className="text-center text-2xl font-bold text-brand-400">→</div>
-          <div className="text-center">
-            <div className="eyebrow mb-2 text-brand-700">Capa BTI</div>
-            <div className="rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white">{ECOSISTEMA.flujo.capa}</div>
+          {/* Flecha (gira en vertical en móvil) */}
+          <div aria-hidden className="flex items-center justify-center text-3xl font-bold text-brand-400"><span className="md:hidden">↓</span><span className="hidden md:inline">→</span></div>
+          {/* Cuadro 2 · Capa BTI (destacado) */}
+          <div className="flex flex-col justify-center rounded-2xl bg-brand-600 p-5 text-center text-white shadow-card ring-2 ring-brand-300">
+            <div className="eyebrow mb-3 text-brand-100">Capa BTI</div>
+            <div className="flex flex-1 items-center justify-center text-sm font-semibold leading-snug">{ECOSISTEMA.flujo.capa}</div>
           </div>
-          <div className="text-center text-2xl font-bold text-brand-400">→</div>
-          <div className="text-center">
-            <div className="eyebrow mb-2 text-brand-700">Resultados</div>
-            <div className="flex flex-wrap justify-center gap-1.5">{ECOSISTEMA.flujo.resultados.map((r) => <span key={r} className="chip">{r}</span>)}</div>
+          <div aria-hidden className="flex items-center justify-center text-3xl font-bold text-brand-400"><span className="md:hidden">↓</span><span className="hidden md:inline">→</span></div>
+          {/* Cuadro 3 · Resultados */}
+          <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-card">
+            <div className="eyebrow mb-3 text-brand-700">Resultados</div>
+            <div className="flex flex-1 flex-wrap content-center justify-center gap-1.5">{ECOSISTEMA.flujo.resultados.map((r) => <span key={r} className="chip">{r}</span>)}</div>
           </div>
         </div>
         <p className="mt-5 text-center font-display text-lg font-semibold italic text-brand-800">«{ECOSISTEMA.flujo.quote}»</p>

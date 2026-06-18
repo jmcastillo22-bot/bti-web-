@@ -47,6 +47,27 @@ export function Source({ children, dark = false }) {
   return <p className={`mt-3 text-[13px] italic ${dark ? 'text-brand-200' : 'text-slate-500'}`}>{children}</p>
 }
 
+// Cuadro de resalte reutilizable: enmarca una frase clave sin romper la
+// paginación del PDF (print-block evita el corte entre páginas).
+export function Callout({ children, tone = 'brand', icon: Icon, title, className = '' }) {
+  const tones = {
+    brand: 'border-brand-200 bg-brand-50 text-brand-900',
+    amber: 'border-amber-300 bg-amber-50 text-amber-900',
+    dark: 'border-transparent bg-brand-900 text-brand-50',
+  }
+  return (
+    <div className={`rounded-2xl border p-5 print-block ${tones[tone] || tones.brand} ${className}`}>
+      {(Icon || title) && (
+        <div className="mb-1.5 flex items-center gap-2">
+          {Icon && <Icon size={18} strokeWidth={2} aria-hidden className="shrink-0" />}
+          {title && <p className="font-display text-sm font-bold">{title}</p>}
+        </div>
+      )}
+      <p className="text-[15px] font-medium leading-relaxed">{children}</p>
+    </div>
+  )
+}
+
 export function ImpactPill({ level }) {
   const map = {
     Alto: 'bg-red-100 text-red-700',

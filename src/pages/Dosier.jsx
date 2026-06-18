@@ -21,7 +21,7 @@ function CoverPrint() {
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-300">Infraestructura municipal de innovación · Boadilla del Monte</p>
         <h1 className="mt-4 text-[40px] font-extrabold leading-[1.08] text-white">BTI · {BRAND.full}</h1>
-        <p className="mt-4 max-w-xl text-lg text-brand-100">Memoria técnico-económica — dirigida a la Alcaldía e Intervención del Ayuntamiento de Boadilla del Monte.</p>
+        <p className="mt-4 max-w-xl text-lg text-brand-100">Memoria técnico-económica dirigida a la Alcaldía y a la Intervención del Ayuntamiento de Boadilla del Monte.</p>
         <div className="mt-8 grid grid-cols-2 gap-4">
           {HERO.stats.map((c, i) => (
             <div key={i} className="rounded-xl border border-white/15 bg-white/10 p-4">
@@ -31,7 +31,7 @@ function CoverPrint() {
           ))}
         </div>
         <p className="mt-6 inline-block rounded-lg bg-amber-400 px-4 py-2 font-display font-bold text-brand-900">
-          Fee municipal fijo {INVERSION.fee}/año · {INVERSION.porHab} {INVERSION.porHabLabel}
+          Cuota municipal fija {INVERSION.fee}/año · {INVERSION.porHab} {INVERSION.porHabLabel}
         </p>
       </div>
       <div className="text-sm text-brand-300">

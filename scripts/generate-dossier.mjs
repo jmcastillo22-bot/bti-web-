@@ -51,7 +51,7 @@ await page.evaluate(() => document.fonts.ready)
 // señal de render completo emitida por la página (gráficas montadas, sin skeletons)
 await page.waitForFunction(() => window.__CHARTS_READY === true, { timeout: 20000 }).catch(() => {})
 // garantiza que la portada (cifras clave) está renderizada antes de imprimir → asserts deterministas
-await page.waitForFunction(() => document.body.innerText.includes('120.000'), { timeout: 15000 }).catch(() => {})
+await page.waitForFunction(() => document.body.innerText.includes('140.000'), { timeout: 15000 }).catch(() => {})
 await page.waitForTimeout(900)
 
 // Encabezado y pie los pinta Playwright en el margen reservado (22mm arriba / 18mm abajo):

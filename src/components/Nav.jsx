@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { NAV, PDF_PATH } from '../data/content'
+import { track } from '../lib/analytics'
 
 export default function Nav() {
   const [progress, setProgress] = useState(0)
@@ -29,10 +30,10 @@ export default function Nav() {
             {NAV.map((n) => (
               <a key={n.id} href={`#${n.id}`} className="hover:text-white">{n.label}</a>
             ))}
-            <Link to="/dashboard" className="hover:text-white">Dashboard demo</Link>
+            <Link to="/dashboard" className="hover:text-white">Cuadro de mando (demo)</Link>
           </nav>
           <div className="flex items-center gap-3">
-            <a href={PDF_PATH} target="_blank" rel="noopener"
+            <a href={PDF_PATH} target="_blank" rel="noopener" onClick={() => track('descarga-dosier', { from: 'nav' })}
                className="hidden rounded-full bg-brand-600 px-4 py-2 text-sm font-display font-semibold text-white hover:bg-brand-500 sm:inline-block">
               Descargar memoria (PDF)
             </a>
@@ -53,8 +54,8 @@ export default function Nav() {
             {NAV.map((n) => (
               <a key={n.id} href={`#${n.id}`} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/10">{n.label}</a>
             ))}
-            <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/10">Dashboard demo</Link>
-            <a href={PDF_PATH} target="_blank" rel="noopener" className="mt-2 rounded-full bg-brand-600 px-4 py-2.5 text-center font-display font-semibold text-white">Descargar memoria (PDF)</a>
+            <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/10">Cuadro de mando (demo)</Link>
+            <a href={PDF_PATH} target="_blank" rel="noopener" onClick={() => track('descarga-dosier', { from: 'nav-movil' })} className="mt-2 rounded-full bg-brand-600 px-4 py-2.5 text-center font-display font-semibold text-white">Descargar memoria (PDF)</a>
           </nav>
         </div>
       )}

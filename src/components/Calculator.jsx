@@ -29,13 +29,13 @@ export default function Calculator() {
           </div>
         </div>
         <div className="rounded-2xl bg-brand-900 p-6 text-white">
-          <div className="text-sm text-brand-200">Fee municipal fijo</div>
+          <div className="text-sm text-brand-200">Cuota municipal fija</div>
           <div className="font-display text-4xl font-extrabold">140.000 €<span className="text-lg font-semibold text-brand-200"> / año</span></div>
           <div className="mt-5 border-t border-white/10 pt-4">
             <div className="text-sm text-brand-200">Coste por habitante y año</div>
             <div className="font-display text-4xl font-extrabold text-amber-300">{costeHab} €</div>
           </div>
-          <p className="mt-3 text-[12px] text-brand-300">El fee no cambia con la población: cuanto mayor el municipio, menor el coste por habitante. Para Boadilla (67.964 hab.): 2 €.</p>
+          <p className="mt-3 text-[12px] text-brand-300">La cuota no cambia con la población: cuanto mayor el municipio, menor el coste por habitante. Para Boadilla (67.964 hab.): 2 €.</p>
         </div>
       </div>
     </div>

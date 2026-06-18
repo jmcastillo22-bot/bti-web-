@@ -1,5 +1,5 @@
 {
-  "_nota": "Datos de DEMOSTRACIÓN. Cifras de cabecera alineadas con la Memoria Técnico-Económica (fee fijo 140 k€/año, coste 2,06 €/hab, KPIs Año 1/2/3). Sustituir por datos reales cuando el programa arranque, sin tocar componentes.",
+  "_nota": "Datos de DEMOSTRACIÓN. Cifras de cabecera alineadas con la Memoria Técnico-Económica (cuota fija 140 k€/año, coste 2,06 €/hab, KPI Año 1/2/3). Sustituir por datos reales cuando el programa arranque, sin tocar componentes.",
   "periodos": ["2026", "2027", "2028", "acumulado"],
   "data": {
     "2026": {
@@ -8,7 +8,7 @@
         "empleo":    { "label": "Empleo generado",     "value": 15,  "unit": "",   "goal": 15,  "delta": null, "spark": [0,2,5,9,12,15] },
         "inversion": { "label": "Inversión movilizada","value": 0.5, "unit": "M€", "goal": 0.5, "delta": null, "spark": [0,0.1,0.2,0.3,0.4,0.5] },
         "fondos":    { "label": "Cofinanciación captada","value": 0.1,"unit": "M€","goal": 0.1, "delta": null, "spark": [0,0,0.02,0.05,0.08,0.1] },
-        "ip":        { "label": "Patentes / IP",       "value": 2,   "unit": "",   "goal": 2,   "delta": null, "spark": [0,0,1,1,2,2] },
+        "ip":        { "label": "Patentes / PI",       "value": 2,   "unit": "",   "goal": 2,   "delta": null, "spark": [0,0,1,1,2,2] },
         "coste":     { "label": "Coste/habitante",     "value": 2.06,"unit": "€",  "goal": 2.06,"delta": 0,    "spark": [2.06,2.06,2.06,2.06,2.06,2.06] }
       },
       "trimestral": [
@@ -32,18 +32,18 @@
         { "kpi": "Convenios", "real": 3, "objetivo": 3 }
       ],
       "cartera": [
-        { "startup": "TrazaLog", "sector": "Supply Chain", "fase": "MVP", "empleo": 3, "inversion": "120 k€", "hito": "Piloto con operador logístico" },
+        { "startup": "TrazaLog", "sector": "Cadena de suministro", "fase": "Producto mínimo", "empleo": 3, "inversion": "120 k€", "hito": "Piloto con operador logístico" },
         { "startup": "RutaIA", "sector": "IA/Fintech", "fase": "Validación", "empleo": 3, "inversion": "90 k€", "hito": "Primeras 2 ventas" },
-        { "startup": "MediFlow", "sector": "eHealth", "fase": "Descubrimiento", "empleo": 2, "inversion": "40 k€", "hito": "15 entrevistas clínicas" },
-        { "startup": "ReCircula", "sector": "Sostenibilidad", "fase": "MVP", "empleo": 3, "inversion": "70 k€", "hito": "Demo Day Q4" },
-        { "startup": "ColdChainX", "sector": "Supply Chain", "fase": "Validación", "empleo": 2, "inversion": "80 k€", "hito": "Carta de intenciones" },
-        { "startup": "PagoSeguro", "sector": "IA/Fintech", "fase": "Descubrimiento", "empleo": 2, "inversion": "30 k€", "hito": "Lean Canvas v2" }
+        { "startup": "MediFlow", "sector": "Salud digital", "fase": "Descubrimiento", "empleo": 2, "inversion": "40 k€", "hito": "15 entrevistas clínicas" },
+        { "startup": "ReCircula", "sector": "Sostenibilidad", "fase": "Producto mínimo", "empleo": 3, "inversion": "70 k€", "hito": "Jornada de presentación · T4" },
+        { "startup": "ColdChainX", "sector": "Cadena de suministro", "fase": "Validación", "empleo": 2, "inversion": "80 k€", "hito": "Carta de intenciones" },
+        { "startup": "PagoSeguro", "sector": "IA/Fintech", "fase": "Descubrimiento", "empleo": 2, "inversion": "30 k€", "hito": "Lienzo de negocio v2" }
       ],
       "hitos": [
         { "fecha": "Año 1 · T1", "tipo": "Programa", "txt": "Lanzamiento institucional de BTI Boadilla (sede en el CEM)" },
         { "fecha": "Año 1 · T1", "tipo": "Cohorte", "txt": "Selección de la 1ª cohorte (6 startups)" },
         { "fecha": "Año 1 · T2", "tipo": "Convenio", "txt": "Convenios con 3 universidades y el Clúster Cuántico" },
-        { "fecha": "Año 1 · T4", "tipo": "Evento", "txt": "Demo Day: TrazaLog cierra piloto logístico" }
+        { "fecha": "Año 1 · T4", "tipo": "Evento", "txt": "Jornada de presentación: TrazaLog cierra piloto logístico" }
       ]
     },
     "2027": {
@@ -52,7 +52,7 @@
         "empleo":    { "label": "Empleo generado",     "value": 30,  "unit": "",   "goal": 30,  "delta": 100, "spark": [15,19,23,26,28,30] },
         "inversion": { "label": "Inversión movilizada","value": 1.2, "unit": "M€", "goal": 1.2, "delta": 140, "spark": [0.5,0.7,0.9,1.0,1.1,1.2] },
         "fondos":    { "label": "Cofinanciación captada","value": 0.4,"unit": "M€","goal": 0.4, "delta": 300, "spark": [0.1,0.15,0.22,0.3,0.35,0.4] },
-        "ip":        { "label": "Patentes / IP",       "value": 5,   "unit": "",   "goal": 5,   "delta": 150, "spark": [2,3,3,4,4,5] },
+        "ip":        { "label": "Patentes / PI",       "value": 5,   "unit": "",   "goal": 5,   "delta": 150, "spark": [2,3,3,4,4,5] },
         "coste":     { "label": "Coste/habitante",     "value": 2.06,"unit": "€",  "goal": 2.06,"delta": 0,   "spark": [2.06,2.06,2.06,2.06,2.06,2.06] }
       },
       "trimestral": [
@@ -79,18 +79,18 @@
         { "kpi": "Convenios", "real": 6, "objetivo": 6 }
       ],
       "cartera": [
-        { "startup": "TrazaLog", "sector": "Supply Chain", "fase": "Escalado", "empleo": 7, "inversion": "450 k€", "hito": "Ronda pre-seed cerrada" },
+        { "startup": "TrazaLog", "sector": "Cadena de suministro", "fase": "Escalado", "empleo": 7, "inversion": "450 k€", "hito": "Ronda inicial cerrada" },
         { "startup": "RutaIA", "sector": "IA/Fintech", "fase": "Escalado", "empleo": 5, "inversion": "320 k€", "hito": "Solicitud ENISA" },
-        { "startup": "MediFlow", "sector": "eHealth", "fase": "Validación", "empleo": 4, "inversion": "150 k€", "hito": "Piloto hospitalario" },
+        { "startup": "MediFlow", "sector": "Salud digital", "fase": "Validación", "empleo": 4, "inversion": "150 k€", "hito": "Piloto hospitalario" },
         { "startup": "ReCircula", "sector": "Sostenibilidad", "fase": "Escalado", "empleo": 4, "inversion": "210 k€", "hito": "Contrato municipal piloto" },
-        { "startup": "ColdChainX", "sector": "Supply Chain", "fase": "Validación", "empleo": 4, "inversion": "180 k€", "hito": "NEOTEC presentada" },
-        { "startup": "PagoSeguro", "sector": "IA/Fintech", "fase": "MVP", "empleo": 3, "inversion": "120 k€", "hito": "Primeros clientes de pago" },
-        { "startup": "AgroSense", "sector": "Sostenibilidad", "fase": "MVP", "empleo": 3, "inversion": "100 k€", "hito": "Demo Day primavera" }
+        { "startup": "ColdChainX", "sector": "Cadena de suministro", "fase": "Validación", "empleo": 4, "inversion": "180 k€", "hito": "NEOTEC presentada" },
+        { "startup": "PagoSeguro", "sector": "IA/Fintech", "fase": "Producto mínimo", "empleo": 3, "inversion": "120 k€", "hito": "Primeros clientes de pago" },
+        { "startup": "AgroSense", "sector": "Sostenibilidad", "fase": "Producto mínimo", "empleo": 3, "inversion": "100 k€", "hito": "Jornada de presentación de primavera" }
       ],
       "hitos": [
-        { "fecha": "Año 2 · T1", "tipo": "Programa", "txt": "Renovación del contrato (mismo fee de 140.000 €) condicionada a KPIs del Año 1" },
-        { "fecha": "Año 2 · T2", "tipo": "Financiación", "txt": "TrazaLog cierra ronda pre-seed con business angels" },
-        { "fecha": "Año 2 · T3", "tipo": "Convenio", "txt": "Innovación abierta con corporates del sector logístico" },
+        { "fecha": "Año 2 · T1", "tipo": "Programa", "txt": "Renovación del contrato (misma cuota de 140.000 €) condicionada a KPI del Año 1" },
+        { "fecha": "Año 2 · T2", "tipo": "Financiación", "txt": "TrazaLog cierra ronda inicial con inversores ángel" },
+        { "fecha": "Año 2 · T3", "tipo": "Convenio", "txt": "Innovación abierta con grandes empresas del sector logístico" },
         { "fecha": "Año 2 · T4", "tipo": "Fondos", "txt": "Cofinanciación FEDER/INCYDE presentada por el Ayuntamiento (0,4 M€)" }
       ]
     },
@@ -100,7 +100,7 @@
         "empleo":    { "label": "Empleo generado",     "value": 50,  "unit": "",   "goal": 50,  "delta": 67,  "spark": [30,36,41,45,48,50] },
         "inversion": { "label": "Inversión movilizada","value": 2.5, "unit": "M€", "goal": 2.5, "delta": 108, "spark": [1.2,1.6,1.9,2.2,2.4,2.5] },
         "fondos":    { "label": "Cofinanciación captada","value": 0.8,"unit": "M€","goal": 0.8, "delta": 100, "spark": [0.4,0.5,0.6,0.7,0.75,0.8] },
-        "ip":        { "label": "Patentes / IP",       "value": 9,   "unit": "",   "goal": 9,   "delta": 80,  "spark": [5,6,7,8,8,9] },
+        "ip":        { "label": "Patentes / PI",       "value": 9,   "unit": "",   "goal": 9,   "delta": 80,  "spark": [5,6,7,8,8,9] },
         "coste":     { "label": "Coste/habitante",     "value": 2.06,"unit": "€",  "goal": 2.06,"delta": 0,   "spark": [2.06,2.06,2.06,2.06,2.06,2.06] }
       },
       "trimestral": [
@@ -128,20 +128,20 @@
         { "kpi": "Convenios", "real": 9, "objetivo": 9 }
       ],
       "cartera": [
-        { "startup": "TrazaLog", "sector": "Supply Chain", "fase": "Aceleración", "empleo": 12, "inversion": "1,2 M€", "hito": "Ronda seed internacional" },
+        { "startup": "TrazaLog", "sector": "Cadena de suministro", "fase": "Aceleración", "empleo": 12, "inversion": "1,2 M€", "hito": "Ronda seed internacional" },
         { "startup": "RutaIA", "sector": "IA/Fintech", "fase": "Aceleración", "empleo": 9, "inversion": "850 k€", "hito": "Expansión a Portugal" },
-        { "startup": "MediFlow", "sector": "eHealth", "fase": "Escalado", "empleo": 7, "inversion": "520 k€", "hito": "FEDER concedido (beneficiario: Ayuntamiento)" },
+        { "startup": "MediFlow", "sector": "Salud digital", "fase": "Escalado", "empleo": 7, "inversion": "520 k€", "hito": "FEDER concedido (beneficiario: Ayuntamiento)" },
         { "startup": "ReCircula", "sector": "Sostenibilidad", "fase": "Escalado", "empleo": 6, "inversion": "480 k€", "hito": "Contrato con 3 municipios" },
-        { "startup": "ColdChainX", "sector": "Supply Chain", "fase": "Escalado", "empleo": 6, "inversion": "390 k€", "hito": "NEOTEC concedido" },
+        { "startup": "ColdChainX", "sector": "Cadena de suministro", "fase": "Escalado", "empleo": 6, "inversion": "390 k€", "hito": "NEOTEC concedido" },
         { "startup": "PagoSeguro", "sector": "IA/Fintech", "fase": "Escalado", "empleo": 5, "inversion": "300 k€", "hito": "Break-even operativo" },
         { "startup": "AgroSense", "sector": "Sostenibilidad", "fase": "Validación", "empleo": 3, "inversion": "210 k€", "hito": "Piloto agrícola regional" },
-        { "startup": "DataNoroeste", "sector": "IA/Fintech", "fase": "MVP", "empleo": 2, "inversion": "180 k€", "hito": "Primeros clientes enterprise" }
+        { "startup": "DataNoroeste", "sector": "IA/Fintech", "fase": "Producto mínimo", "empleo": 2, "inversion": "180 k€", "hito": "Primeros grandes clientes" }
       ],
       "hitos": [
         { "fecha": "Año 3 · T1", "tipo": "Internacional", "txt": "Proyección internacional: misión comercial a Róterdam" },
         { "fecha": "Año 3 · T2", "tipo": "Gobernanza", "txt": "Primer Informe de Generación de Riqueza publicado (modelo CIEM)" },
         { "fecha": "Año 3 · T3", "tipo": "Fondos", "txt": "Cofinanciación FEDER/NextGen captada por el Ayuntamiento (0,8 M€)" },
-        { "fecha": "Año 3 · T4", "tipo": "Evento", "txt": "Demo Day con inversores e impacto consolidado" }
+        { "fecha": "Año 3 · T4", "tipo": "Evento", "txt": "Jornada de presentación con inversores e impacto consolidado" }
       ]
     },
     "acumulado": {
@@ -150,7 +150,7 @@
         "empleo":    { "label": "Empleo (Año 3)",   "value": 50,  "unit": "",   "goal": 50,  "delta": null, "spark": [15,30,50] },
         "inversion": { "label": "Inversión movilizada (acum.)","value": 4.2, "unit": "M€", "goal": 4.2, "delta": null, "spark": [0.5,1.7,4.2] },
         "fondos":    { "label": "Cofinanciación (acum.)", "value": 1.3, "unit": "M€", "goal": 1.3, "delta": null, "spark": [0.1,0.5,1.3] },
-        "ip":        { "label": "Patentes / IP (Año 3)", "value": 9, "unit": "", "goal": 9, "delta": null, "spark": [2,5,9] },
+        "ip":        { "label": "Patentes / PI (Año 3)", "value": 9, "unit": "", "goal": 9, "delta": null, "spark": [2,5,9] },
         "coste":     { "label": "Coste/habitante",  "value": 2.06,"unit": "€",  "goal": 2.06,"delta": 0,    "spark": [2.06,2.06,2.06] }
       },
       "trimestral": [
@@ -177,16 +177,16 @@
         { "kpi": "Convenios", "real": 100, "objetivo": 100 }
       ],
       "cartera": [
-        { "startup": "TrazaLog", "sector": "Supply Chain", "fase": "Aceleración", "empleo": 12, "inversion": "1,2 M€", "hito": "Ronda seed internacional" },
+        { "startup": "TrazaLog", "sector": "Cadena de suministro", "fase": "Aceleración", "empleo": 12, "inversion": "1,2 M€", "hito": "Ronda seed internacional" },
         { "startup": "RutaIA", "sector": "IA/Fintech", "fase": "Aceleración", "empleo": 9, "inversion": "850 k€", "hito": "Expansión a Portugal" },
-        { "startup": "MediFlow", "sector": "eHealth", "fase": "Escalado", "empleo": 7, "inversion": "520 k€", "hito": "FEDER concedido" },
+        { "startup": "MediFlow", "sector": "Salud digital", "fase": "Escalado", "empleo": 7, "inversion": "520 k€", "hito": "FEDER concedido" },
         { "startup": "ReCircula", "sector": "Sostenibilidad", "fase": "Escalado", "empleo": 6, "inversion": "480 k€", "hito": "Contrato con 3 municipios" },
-        { "startup": "ColdChainX", "sector": "Supply Chain", "fase": "Escalado", "empleo": 6, "inversion": "390 k€", "hito": "NEOTEC concedido" },
+        { "startup": "ColdChainX", "sector": "Cadena de suministro", "fase": "Escalado", "empleo": 6, "inversion": "390 k€", "hito": "NEOTEC concedido" },
         { "startup": "PagoSeguro", "sector": "IA/Fintech", "fase": "Escalado", "empleo": 5, "inversion": "300 k€", "hito": "Break-even operativo" }
       ],
       "hitos": [
         { "fecha": "Año 1", "tipo": "Programa", "txt": "Lanzamiento y 1ª cohorte (6 startups)" },
-        { "fecha": "Año 2", "tipo": "Programa", "txt": "Consolidación: renovación a fee constante y primera cofinanciación FEDER" },
+        { "fecha": "Año 2", "tipo": "Programa", "txt": "Consolidación: renovación a cuota constante y primera cofinanciación FEDER" },
         { "fecha": "Año 3", "tipo": "Gobernanza", "txt": "50 empleos, 2,5 M€ movilizados e Informe de Generación de Riqueza" }
       ]
     }

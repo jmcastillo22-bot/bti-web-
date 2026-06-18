@@ -12,7 +12,7 @@ const SLIDES = [
       <h1 className="mt-10 max-w-4xl text-5xl font-extrabold leading-tight text-white">{BRAND.tagline}</h1>
       <p className="mt-6 text-2xl text-brand-100">{BRAND.full} · Memoria técnico-económica</p>
       <div className="mt-10 flex flex-wrap justify-center gap-6 text-center">
-        {[['67.964', 'Habitantes'], ['3ª', 'Renta de España'], [INVERSION.fee, 'Fee anual fijo'], [INVERSION.porHab, 'Por habitante/año']].map(([v, l]) => (
+        {[['67.964', 'Habitantes'], ['3.ª', 'Renta de España'], [INVERSION.fee, 'Cuota anual fija'], [INVERSION.porHab, 'Por habitante/año']].map(([v, l]) => (
           <div key={l} className="rounded-2xl border border-white/15 bg-white/10 px-6 py-4"><div className="font-display text-3xl font-extrabold">{v}</div><div className="text-sm text-brand-200">{l}</div></div>
         ))}
       </div>
@@ -29,14 +29,14 @@ const SLIDES = [
   { t: 'Plan 2026-2029', dark: false, render: () => <Plan /> },
   { t: 'Qué dirá la prensa', dark: false, render: () => <Prensa /> },
   { t: 'Gobernanza y dirección', dark: false, render: () => <Gobernanza /> },
-  { t: 'Cuadro de mando · KPIs', dark: false, render: () => <CuadroKpis /> },
+  { t: 'Cuadro de mando · KPI', dark: false, render: () => <CuadroKpis /> },
   { t: 'Gestión de riesgos', dark: false, render: () => <Riesgos /> },
   { t: 'Preguntas frecuentes', dark: false, render: () => <Faq /> },
-  { t: 'Dashboard', render: () => (
+  { t: 'Cuadro de mando', render: () => (
     <div className="flex h-full flex-col items-center justify-center text-center text-white">
       <h2 className="text-4xl font-extrabold text-white">El cuadro de mando, en vivo</h2>
       <p className="mt-4 max-w-2xl text-xl text-brand-100">Lo que el Ayuntamiento recibe cada trimestre, funcionando con datos de ejemplo.</p>
-      <Link to="/dashboard" className="btn-primary mt-8 bg-brand-600 px-8 py-4 text-lg hover:bg-brand-500">Abrir el dashboard →</Link>
+      <Link to="/dashboard" className="btn-primary mt-8 bg-brand-600 px-8 py-4 text-lg hover:bg-brand-500">Abrir el cuadro de mando →</Link>
       <a href={CALCOM} target="_blank" rel="noopener" className="mt-4 text-brand-200 underline">Solicitar reunión</a>
     </div>
   ) },

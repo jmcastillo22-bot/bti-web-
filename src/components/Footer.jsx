@@ -1,5 +1,6 @@
 import Logo from './Logo'
 import { CALCOM, PDF_PATH, NAV, BRAND } from '../data/content'
+import { track } from '../lib/analytics'
 
 export default function Footer() {
   return (
@@ -23,7 +24,7 @@ export default function Footer() {
             <h3 className="mb-3 font-display font-semibold text-white">Acción</h3>
             <ul className="space-y-1.5">
               <li><a href={CALCOM} target="_blank" rel="noopener" className="hover:text-white">Solicitar reunión →</a></li>
-              <li><a href={PDF_PATH} target="_blank" rel="noopener" className="hover:text-white">Descargar memoria (PDF) →</a></li>
+              <li><a href={PDF_PATH} target="_blank" rel="noopener" onClick={() => track('descarga-dosier', { from: 'footer' })} className="hover:text-white">Descargar memoria (PDF) →</a></li>
               <li><a href="/dashboard" className="hover:text-white">Cuadro de mando demo →</a></li>
               <li><a href="/fuentes.html" target="_blank" rel="noopener" className="hover:text-white">Datos, fuentes y notas metodológicas →</a></li>
             </ul>

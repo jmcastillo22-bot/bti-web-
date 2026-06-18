@@ -75,7 +75,7 @@ export default function Dashboard() {
       <div className="container-c pt-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl font-extrabold text-brand-800 sm:text-3xl">Cuadro de Mando Municipal — BTI Boadilla</h1>
+            <h1 className="font-display text-2xl font-extrabold text-brand-800 sm:text-3xl">Cuadro de mando municipal · BTI Boadilla</h1>
             <p className="mt-1 text-slate-600">Vista que recibe el Ayuntamiento cada trimestre. <Link to="/" className="font-semibold text-brand-600 hover:underline">← Volver a la propuesta</Link></p>
           </div>
           <div className="inline-flex rounded-full bg-slate-100 p-1">
@@ -97,8 +97,8 @@ export default function Dashboard() {
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <div className="card p-5"><h3 className="mb-3 font-display font-semibold text-brand-800">Empleo e inversión por periodo</h3><EmpleoInversion data={d.trimestral} /></div>
           <div className="card p-5"><h3 className="mb-3 font-display font-semibold text-brand-800">Financiación por fuente</h3><FinanciacionFuente data={d.financiacion} /></div>
-          <div className="card p-5"><h3 className="mb-3 font-display font-semibold text-brand-800">Pipeline de cohorte</h3><Pipeline data={d.pipeline} /></div>
-          <div className="card p-5"><h3 className="mb-3 font-display font-semibold text-brand-800">Cumplimiento de KPIs (real vs objetivo)</h3><Cumplimiento data={d.cumplimiento} /></div>
+          <div className="card p-5"><h3 className="mb-3 font-display font-semibold text-brand-800">Embudo de cohorte</h3><Pipeline data={d.pipeline} /></div>
+          <div className="card p-5"><h3 className="mb-3 font-display font-semibold text-brand-800">Cumplimiento de KPI (real frente a objetivo)</h3><Cumplimiento data={d.cumplimiento} /></div>
         </div>
 
         {/* cartera */}

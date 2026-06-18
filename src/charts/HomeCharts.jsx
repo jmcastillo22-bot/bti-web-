@@ -84,14 +84,14 @@ export function TrajectoryBars({ data }) {
   const { ref, animate } = useAnim()
   return (
     <div ref={ref} className="chart-box" role="img"
-      aria-label="Fee municipal constante de 140 mil euros al año. Cofinanciación captada para el Ayuntamiento: 100, 400 y 800 mil euros; supera al fee desde el Año 2.">
+      aria-label="Cuota municipal constante de 140 mil euros al año. Cofinanciación captada para el Ayuntamiento: 100, 400 y 800 mil euros; supera a la cuota desde el Año 2.">
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={data} margin={{ left: -6, right: 8, top: 16, bottom: 4 }} barGap={4} barCategoryGap="32%">
           <CartesianGrid vertical={false} stroke="#E2E8F0" />
           <XAxis dataKey="year" tick={axisStyle} />
           <YAxis tick={axisStyle} tickFormatter={(v) => `${v} k€`} />
           <Tooltip content={<ChartTip unit=" k€" />} cursor={{ fill: 'rgba(13,77,140,0.05)' }} />
-          <Bar dataKey="fee" name="Fee municipal (constante)" fill={DATA.municipal} radius={[5, 5, 0, 0]} isAnimationActive={animate}>
+          <Bar dataKey="fee" name="Cuota municipal (constante)" fill={DATA.municipal} radius={[5, 5, 0, 0]} isAnimationActive={animate}>
             <LabelList dataKey="fee" position="top" formatter={(v) => `${v} k€`} style={{ fontSize: 11, fill: '#334155', fontWeight: 700 }} />
           </Bar>
           <Bar dataKey="cofin" name="Cofinanciación captada para el Ayto" fill={DATA.patrocinio} radius={[5, 5, 0, 0]} isAnimationActive={animate}>
@@ -99,7 +99,7 @@ export function TrajectoryBars({ data }) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-      <Legend items={[['Fee municipal · constante', DATA.municipal], ['Cofinanciación captada al Ayuntamiento', DATA.patrocinio]]} />
+      <Legend items={[['Cuota municipal · constante', DATA.municipal], ['Cofinanciación captada al Ayuntamiento', DATA.patrocinio]]} />
     </div>
   )
 }
