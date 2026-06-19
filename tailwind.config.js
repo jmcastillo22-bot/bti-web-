@@ -16,6 +16,8 @@ export default {
           500: '#4B75C4', 600: '#0D4D8C', 700: '#0A3D70', 800: '#072D54', 900: '#041D38', 950: '#020E1C',
         },
         accent: { 400: '#80A3E5', 500: '#4B75C4', 600: '#0D4D8C' },
+        // Acento BTI — ámbar (deriva de data.inversion #E0A52E); calidez propia sobre el azul OSI
+        gold: { 300: '#F7D27A', 400: '#F5C451', 500: '#E0A52E', 600: '#C98A1B' },
         dark: { 800: '#374151', 900: '#1F2937', 950: '#111827' },
         // Sub-paleta de datos (consistente en TODAS las gráficas) — ver DESIGN_TOKENS.md
         data: {
@@ -34,6 +36,10 @@ export default {
         display: ['"Plus Jakarta Sans"', 'Inter', 'Arial', 'sans-serif'],
       },
       maxWidth: { content: '1120px' },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'out-quint': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
       boxShadow: {
         card: '0 1px 2px rgba(13,77,140,0.05), 0 8px 24px -10px rgba(13,77,140,0.14)',
         cardhover: '0 2px 4px rgba(13,77,140,0.06), 0 18px 40px -12px rgba(13,77,140,0.22)',

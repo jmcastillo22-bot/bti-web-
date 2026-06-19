@@ -24,6 +24,7 @@
   .eyebrow { @apply text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase; }
   .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-display font-semibold text-white transition hover:bg-brand-700 active:scale-[0.98] focus-visible:outline-brand-900; }
   .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 font-display font-semibold text-white transition hover:bg-white hover:text-brand-800 active:scale-[0.98]; }
+  .btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 font-display font-semibold text-brand-950 shadow-[0_8px_24px_-8px_rgba(245,196,81,0.55)] transition-[transform,background-color,box-shadow] duration-200 ease-out-expo hover:-translate-y-0.5 hover:bg-gold-300 hover:shadow-[0_14px_32px_-10px_rgba(245,196,81,0.7)] active:scale-[0.97] active:translate-y-0; }
   .btn-ghost-dark { @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-600/40 px-6 py-3 font-display font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white active:scale-[0.98]; }
   .card { @apply rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5; }
   .chip { @apply inline-block rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700; }
@@ -49,10 +50,30 @@
   0%, 100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
   50%      { background-position: 30% 20%, 70% 30%, 40% 70%, 0 0; }
 }
-.heroword { display: inline-block; margin-right: 0.26em; opacity: 1; animation: wordIn .6s both; }
-@keyframes wordIn { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-.hero-stat { opacity: 1; animation: blurIn .8s both; }
-@keyframes blurIn { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: none; } }
+/* Titular de impacto: escala extrema, máscara por línea (techo ≤6rem, tracking ≥-0.04em) */
+.hero-title {
+  font-size: clamp(2.6rem, 7.2vw, 5.5rem);
+  line-height: 0.96;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.hero-line { display: block; overflow: visible; padding-bottom: 0.06em; }
+.hero-line__inner { display: block; }
+
+/* Palabra cinética: la conversión hecha viva (swap con blur, curva fuerte, no interrumpible) */
+.rotword { display: inline-block; position: relative; }
+.rotword-in { display: inline-block; animation: rotWordIn .5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes rotWordIn {
+  from { opacity: 0; transform: translateY(0.42em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* Conector ámbar de la ecuación: dibujo único al cargar (reposo = visible) */
+.eq-line { stroke-dasharray: 50; stroke-dashoffset: 0; animation: eqDraw .55s .9s cubic-bezier(0.16,1,0.3,1) both; }
+.eq-head { opacity: 1; animation: eqHead .25s 1.4s ease-out both; }
+@keyframes eqDraw { from { stroke-dashoffset: 50; } to { stroke-dashoffset: 0; } }
+@keyframes eqHead { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 639px) { .eq-flow { transform: rotate(90deg); } }
 
 /* Marquee de referencias (pausa al hover) */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

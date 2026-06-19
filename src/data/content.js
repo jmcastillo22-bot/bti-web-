@@ -34,13 +34,16 @@ export const HERO = {
   eyebrow: 'Infraestructura municipal de innovación · Boadilla del Monte',
   h1: 'Boadilla convierte talento en empresas, empleo e inversión.',
   sub: 'Infraestructura municipal de innovación que genera empleo cualificado, atrae talento, capta fondos europeos y rinde cuentas al Ayuntamiento cada trimestre.',
+  rotate: ['empresas', 'empleo', 'inversión', 'patentes'],
+  input: { value: '2 €', label: 'por habitante y año' },
+  leverage: '×10', leverageNote: 'por cada € municipal',
   stats: [
-    { text: '×10', label: 'Retorno objetivo', note: 'inversión movilizada' },
-    { text: '3.ª', label: 'Renta de España', note: '26.668 € · INE 2023' },
-    { value: 50, format: 'int', label: 'Empleos a tres años', note: 'objetivo' },
-    { text: '1.er', label: 'Clúster Cuántico de Madrid', note: 'con sede en Boadilla' },
+    { value: 2.5, format: 'decimal', suffix: ' M€', label: 'Inversión movilizada' },
+    { value: 50, format: 'int', label: 'Empleos' },
+    { value: 18, format: 'int', label: 'Empresas' },
+    { value: 9, format: 'int', label: 'Patentes' },
   ],
-  trust: 'Población y renta: INE y padrón 2025. Comparativa: presupuestos y licitaciones públicas 2021-2025.',
+  trust: 'Objetivos a 3 años evaluables, no garantías (cuadro de mando municipal). Renta y población: INE y padrón 2025.',
 }
 
 // ── 2 · TESIS ───────────────────────────────────────────────────────────────
